@@ -8,7 +8,7 @@
     <subtitle>Paulo Hernane Blog</subtitle>
     <icon>https://paulohfs.github.io/img/favicon.ico</icon>
     <entry>
-        <title type="html"><![CDATA[Uma breve introduçáo - Homelab - Parte 1]]></title>
+        <title type="html"><![CDATA[Uma breve introdução - Homelab - Parte 1]]></title>
         <id>https://paulohfs.github.io/blog/homelab</id>
         <link href="https://paulohfs.github.io/blog/homelab"/>
         <updated>2025-07-19T00:00:00.000Z</updated>
@@ -49,13 +49,9 @@ A escolha do Ubuntu Server foi por costume mesmo, antes sempre subi VPS com ele.
 <li><strong>Watchtower</strong>: atualização automática de imagens Docker, com notificações configuradas por webhook (configurei para o Discord)</li>
 <li><strong>Prometheus</strong>: monitoramento de métricas do sistema e containers, com alertas configurados via webhook</li>
 <li><strong>Grafana</strong>: visualização de métricas do Prometheus, com dashboards personalizados para monitoramento de containers e serviços</li>
-</ul>
-<ul>
 <li><strong>Gitea</strong>: repositório Git auto-hospedado, usado para versionamento de scripts e automações (ainda estou configurado)</li>
 <li><strong>Ollama</strong>: execução de modelos LLM localmente, com suporte a vários modelos.</li>
 <li><strong>Vaultwarden</strong>: gerenciador de senhas auto-hospedado.</li>
-</ul>
-<ul>
 <li><strong>Pihole</strong>: bloqueador de anúncios e rastreadores, tenho DNS over HTTPS configurado nele também (ainda to configurando)</li>
 </ul>
 <h2 class="anchor anchorWithStickyNavbar_LWe7" id="organização-dos-containers">Organização dos Containers<a href="https://paulohfs.github.io/blog/homelab#organiza%C3%A7%C3%A3o-dos-containers" class="hash-link" aria-label="Direct link to Organização dos Containers" title="Direct link to Organização dos Containers">​</a></h2>
