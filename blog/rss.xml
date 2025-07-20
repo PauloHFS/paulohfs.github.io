@@ -4,10 +4,89 @@
         <title>Paulo Hernane Blog</title>
         <link>https://paulohfs.github.io/blog</link>
         <description>Paulo Hernane Blog</description>
-        <lastBuildDate>Sun, 18 May 2025 00:00:00 GMT</lastBuildDate>
+        <lastBuildDate>Sat, 19 Jul 2025 00:00:00 GMT</lastBuildDate>
         <docs>https://validator.w3.org/feed/docs/rss2.html</docs>
         <generator>https://github.com/jpmonette/feed</generator>
         <language>en</language>
+        <item>
+            <title><![CDATA[Uma breve introduçáo - Homelab - Parte 1]]></title>
+            <link>https://paulohfs.github.io/blog/homelab</link>
+            <guid>https://paulohfs.github.io/blog/homelab</guid>
+            <pubDate>Sat, 19 Jul 2025 00:00:00 GMT</pubDate>
+            <description><![CDATA[Sempre quis ter um ambiente local confiável para testes, deploys, automações e fazer alguns experimentos. A ideia de montar meu próprio homelab surgiu da necessidade de ter mais controle sobre meus ambientes de desenvolvimento e de testar tecnologias de forma prática. Neste artigo, compartilho meu setup atual de homelab com o objetivo de inspirar outros desenvolvedores a montarem o seu próprio ambiente.]]></description>
+            <content:encoded><![CDATA[<p>Sempre quis ter um ambiente local confiável para testes, deploys, automações e fazer alguns experimentos. A ideia de montar meu próprio homelab surgiu da necessidade de ter mais controle sobre meus ambientes de desenvolvimento e de testar tecnologias de forma prática. Neste artigo, compartilho meu setup atual de homelab com o objetivo de inspirar outros desenvolvedores a montarem o seu próprio ambiente.</p>
+<h2 class="anchor anchorWithStickyNavbar_LWe7" id="hardware">Hardware<a href="https://paulohfs.github.io/blog/homelab#hardware" class="hash-link" aria-label="Direct link to Hardware" title="Direct link to Hardware">​</a></h2>
+<p>Depois de um tempão tentando conseguir a VPS Free da Oracle eu acabei comprando um Mini PC no Mercado Livre, não custou nem 1.000 reais. Aqui está os detalhes dele:</p>
+<ul>
+<li><strong>Máquina principal</strong>: Mini PC com as seguintes especificações:<!-- -->
+<ul>
+<li>Intel Core i7-2600 (4 núcleos, 8 threads)</li>
+<li>16GB de RAM DDR3</li>
+<li>SSD de 480GB</li>
+<li>Placa-mãe com chipset H61</li>
+</ul>
+</li>
+</ul>
+<p>O PC veio com um cooler bem ruim, só fui perceber quando fui rodar alguns modelos no Ollama, mas eu acabei trocando, vou comentar como foi isso num outro post.</p>
+<h2 class="anchor anchorWithStickyNavbar_LWe7" id="sistema-operacional-e-base">Sistema Operacional e Base<a href="https://paulohfs.github.io/blog/homelab#sistema-operacional-e-base" class="hash-link" aria-label="Direct link to Sistema Operacional e Base" title="Direct link to Sistema Operacional e Base">​</a></h2>
+<p>Como eu tenho apenas uma maquina, instalei direto o Ubuntu Server, hoje eu queria ter instalado o Fedora (não sou fã da canonnical), ou um proxmox.
+A escolha do Ubuntu Server foi por costume mesmo, antes sempre subi VPS com ele. Agora mexendo com o Amazon Linux na AWS eu queria ter o Fedora Server, experimentar com podman, etc.</p>
+<ul>
+<li><strong>Distribuição</strong>: Ubuntu Server 24.04.2 LTS</li>
+<li><strong>Kernel</strong>: Linux 6.8.0-57-generic</li>
+<li><strong>Gerenciamento de serviços</strong>: Docker como plataforma principal, utilizando Docker Compose dentro do Protainer para orquestração dos containers e definição de serviços</li>
+<li><strong>Gerenciamento de pacotes e atualizações</strong>: uso de <code>apt</code>, <code>unattended-upgrades</code> configurado para atualizações automáticas de segurança</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_LWe7" id="rede-e-acesso">Rede e Acesso<a href="https://paulohfs.github.io/blog/homelab#rede-e-acesso" class="hash-link" aria-label="Direct link to Rede e Acesso" title="Direct link to Rede e Acesso">​</a></h2>
+<ul>
+<li><strong>Interno</strong>: Tailscale para criação de uma VPN mesh entre meus dispositivos, permitindo acesso seguro via SSH e HTTP aos serviços internos.</li>
+<li><strong>Externo</strong>: Cloudflare Tunnel configurado com autenticação e DNS gerenciado via API do Cloudflare, garantindo acesso seguro a serviços públicos sem expor diretamente as portas do meu roteador.</li>
+<li><strong>Domínio</strong>: domínio próprio (02092000.xyz) gerenciado via Cloudflare, comprei esse dominio pois foi ~5 dolares e é um dominio fácil de lembrar pra mim, como é um homelab, não tem problema se não for um dominio .com.br ou algo assim. O domínio é usado para acessar os serviços públicos e também para o gerenciamento de DNS do Cloudflare.</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_LWe7" id="serviços-instalados">Serviços Instalados<a href="https://paulohfs.github.io/blog/homelab#servi%C3%A7os-instalados" class="hash-link" aria-label="Direct link to Serviços Instalados" title="Direct link to Serviços Instalados">​</a></h2>
+<ul>
+<li><strong>Portainer</strong>: interface de gerenciamento para Docker, facilita o monitoramento e gerenciamento de containers</li>
+<li><strong>Traefik</strong>: reverse proxy com suporte a TLS automático via Let's Encrypt usando DNS challenge com Cloudflare, gerenciamento dinâmico de rotas</li>
+<li><strong>Watchtower</strong>: atualização automática de imagens Docker, com notificações configuradas por webhook (configurei para o Discord)</li>
+<li><strong>Prometheus</strong>: monitoramento de métricas do sistema e containers, com alertas configurados via webhook</li>
+<li><strong>Grafana</strong>: visualização de métricas do Prometheus, com dashboards personalizados para monitoramento de containers e serviços</li>
+</ul>
+<ul>
+<li><strong>Gitea</strong>: repositório Git auto-hospedado, usado para versionamento de scripts e automações (ainda estou configurado)</li>
+<li><strong>Ollama</strong>: execução de modelos LLM localmente, com suporte a vários modelos.</li>
+<li><strong>Vaultwarden</strong>: gerenciador de senhas auto-hospedado.</li>
+</ul>
+<ul>
+<li><strong>Pihole</strong>: bloqueador de anúncios e rastreadores, tenho DNS over HTTPS configurado nele também (ainda to configurando)</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_LWe7" id="organização-dos-containers">Organização dos Containers<a href="https://paulohfs.github.io/blog/homelab#organiza%C3%A7%C3%A3o-dos-containers" class="hash-link" aria-label="Direct link to Organização dos Containers" title="Direct link to Organização dos Containers">​</a></h2>
+<ul>
+<li>Containers divididos em stacks (ex: dev, media, infra).</li>
+<li>Volumes persistentes organizados por serviço em <code>/homelab/&lt;stack&gt;/&lt;serviço&gt;</code>.</li>
+<li>Rede Docker customizada para isolamento de serviços críticos.</li>
+<li>Scripts de inicialização e atualização versionados em repositório Git privado.</li>
+<li>Backups manuais em disco externo, ainda estou avaliando como melhorar isso.</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_LWe7" id="segurança">Segurança<a href="https://paulohfs.github.io/blog/homelab#seguran%C3%A7a" class="hash-link" aria-label="Direct link to Segurança" title="Direct link to Segurança">​</a></h2>
+<ul>
+<li>Acesso SSH e painéis administrativos via Tailscale, com autenticação por chave</li>
+<li>Cloudflare Tunnel para evitar exposição de IP residencial</li>
+<li>TLS obrigatório em todos os serviços públicos com certificados renovados automaticamente</li>
+<li>Autenticação básica em serviços sensíveis, além de autenticação via token onde aplicável</li>
+<li>Firewall configurado para bloquear tráfego externo direto nas portas padrão</li>
+</ul>
+<h2 class="anchor anchorWithStickyNavbar_LWe7" id="considerações-finais">Considerações Finais<a href="https://paulohfs.github.io/blog/homelab#considera%C3%A7%C3%B5es-finais" class="hash-link" aria-label="Direct link to Considerações Finais" title="Direct link to Considerações Finais">​</a></h2>
+<p>Esse homelab tem sido essencial para meus testes com novas stacks, CI/CD e deploys rápidos. Ele serve como ambiente de experimentação, mas também já roda serviços úteis no meu dia a dia. Além de ser uma ótima forma de aprender mais sobre redes, segurança e automação, é um espaço onde posso testar ideias antes de levá-las à produção.</p>
+<p>Ainda pretendo:</p>
+<ul>
+<li>Centralizar logs com Loki + Grafana + Promtail</li>
+<li>Melhorar a governança de containers com rotinas de limpeza e alertas</li>
+</ul>]]></content:encoded>
+            <category>homelab</category>
+            <category>docker</category>
+            <category>infra</category>
+            <category>dev-log</category>
+        </item>
         <item>
             <title><![CDATA[Dev Log 2]]></title>
             <link>https://paulohfs.github.io/blog/dev-log-2</link>
