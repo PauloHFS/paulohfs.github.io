@@ -64,7 +64,7 @@ A escolha do Ubuntu Server foi por costume mesmo, antes sempre subi VPS com ele.
 </ul>
 <h2 class="anchor anchorWithStickyNavbar_LWe7" id="segurança">Segurança<a href="https://paulohfs.github.io/blog/homelab#seguran%C3%A7a" class="hash-link" aria-label="Direct link to Segurança" title="Direct link to Segurança">​</a></h2>
 <ul>
-<li>Acesso SSH e painéis administrativos via Tailscale, com autenticação por chave</li>
+<li>Acesso SSH e painéis administrativos via Tailscale.</li>
 <li>Cloudflare Tunnel para evitar exposição de IP residencial</li>
 <li>TLS obrigatório em todos os serviços públicos com certificados renovados automaticamente</li>
 <li>Autenticação básica em serviços sensíveis, além de autenticação via token onde aplicável</li>
