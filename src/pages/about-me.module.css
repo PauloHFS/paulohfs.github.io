@@ -1,0 +1,138 @@
+.container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 3rem 1.5rem 4rem;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  margin-bottom: 3rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid var(--site-card-border);
+}
+
+.avatar {
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+  border: 2px solid var(--site-card-border);
+}
+
+.name {
+  font-size: 2.1rem;
+  margin-bottom: 0.3rem;
+}
+
+.role {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--ifm-color-primary);
+  margin-bottom: 0.75rem;
+}
+
+.intro {
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--site-muted-text);
+  margin-bottom: 0;
+}
+
+.section {
+  margin-bottom: 3rem;
+}
+
+.sectionTitle {
+  font-size: 1.45rem;
+  margin-bottom: 1.25rem;
+}
+
+.experienceGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.card {
+  padding: 1.35rem;
+  border-radius: 12px;
+  background-color: var(--site-card-bg);
+  border: 1px solid var(--site-card-border);
+}
+
+.cardTitle {
+  font-size: 1.1rem;
+  margin-bottom: 0.25rem;
+}
+
+.cardSubtitle {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--ifm-color-primary);
+  margin-bottom: 0.65rem;
+}
+
+.cardText {
+  font-size: 0.93rem;
+  line-height: 1.55;
+  color: var(--site-muted-text);
+  margin-bottom: 0;
+}
+
+.stackGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.stackGroup {
+  padding: 1.25rem;
+  border-radius: 12px;
+  background-color: var(--site-card-bg);
+  border: 1px solid var(--site-card-border);
+}
+
+.stackTitle {
+  font-size: 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.chip {
+  display: inline-block;
+  padding: 0.28rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  background-color: var(--site-chip-bg);
+  color: var(--site-chip-text);
+}
+
+.connectList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+@media screen and (max-width: 900px) {
+  .experienceGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .stackGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media screen and (max-width: 640px) {
+  .header {
+    flex-direction: column;
+    text-align: center;
+  }
+}

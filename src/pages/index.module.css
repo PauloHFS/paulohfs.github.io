@@ -1,32 +1,160 @@
-/**
- * CSS files with the .module.css suffix will be treated as CSS modules
- * and scoped locally.
- */
-
-.banner {
-  min-height: 80vh;
-
+.hero {
+  padding: 4.5rem 1.5rem 3.5rem;
+  max-width: 1120px;
+  margin: 0 auto;
   display: flex;
   flex-flow: row nowrap;
   align-items: center;
-  justify-content: space-evenly;
+  justify-content: space-between;
+  gap: 3rem;
 }
 
-.banner__avatar {
+.heroContent {
+  flex: 1;
+  max-width: 620px;
+}
+
+.badge {
+  display: inline-block;
+  padding: 0.3rem 0.75rem;
+  margin-bottom: 1rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  background-color: var(--site-chip-bg);
+  color: var(--site-chip-text);
+  border: 1px solid var(--site-card-border);
+}
+
+.title {
+  font-size: clamp(2.25rem, 4vw, 3.25rem);
+  line-height: 1.1;
+  margin-bottom: 0.6rem;
+}
+
+.tagline {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--ifm-color-primary);
+  margin-bottom: 1rem;
+}
+
+.bio {
+  font-size: 1.05rem;
+  line-height: 1.65;
+  color: var(--site-muted-text);
+  margin-bottom: 1.75rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.avatarWrapper {
+  flex-shrink: 0;
+}
+
+.avatar {
   border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid var(--site-card-border);
+  box-shadow: 0 12px 32px rgba(37, 99, 235, 0.16);
+}
+
+.main {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 1rem 1.5rem 4rem;
+}
+
+.highlightsGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin-bottom: 2.5rem;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem;
+  border-radius: 14px;
+  background-color: var(--site-card-bg);
+  border: 1px solid var(--site-card-border);
+  text-decoration: none;
+  color: inherit;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.card:hover {
+  border-color: var(--site-card-hover-border);
+  transform: translateY(-2px);
+  text-decoration: none;
+  color: inherit;
+}
+
+.cardTitle {
+  font-size: 1.15rem;
+  margin-bottom: 0.5rem;
+  color: var(--ifm-heading-color);
+}
+
+.cardDescription {
+  font-size: 0.95rem;
+  line-height: 1.55;
+  color: var(--site-muted-text);
+  margin-bottom: 1rem;
+  flex: 1;
+}
+
+.cardCta {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--ifm-color-primary);
+}
+
+.socialRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem 1.75rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--site-card-border);
+  font-size: 0.95rem;
+}
+
+.socialLabel {
+  color: var(--site-muted-text);
+  font-weight: 500;
+}
+
+.socialLink {
+  font-weight: 600;
+}
+
+@media screen and (max-width: 900px) {
+  .highlightsGrid {
+    grid-template-columns: 1fr;
+  }
 }
 
 @media screen and (max-width: 768px) {
-  .banner {
-    text-align: center;
-
+  .hero {
+    padding: 3rem 1.25rem 2.5rem;
     flex-flow: column-reverse nowrap;
-    align-items: center;
-    justify-content: space-evenly;
+    text-align: center;
+    gap: 2rem;
   }
 
-  .banner__avatar {
-    width: 70%;
-    height: auto;
+  .actions {
+    justify-content: center;
+  }
+
+  .avatar {
+    width: 190px;
+    height: 190px;
   }
 }

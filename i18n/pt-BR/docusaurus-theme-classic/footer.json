@@ -1,0 +1,42 @@
+{
+  "link.title.Explore": {
+    "message": "Explorar",
+    "description": "The title of the footer links column with title=Explore in the footer"
+  },
+  "link.title.Connect": {
+    "message": "Contato",
+    "description": "The title of the footer links column with title=Connect in the footer"
+  },
+  "link.item.label.About": {
+    "message": "Sobre",
+    "description": "The label of footer link with label=About linking to /about-me"
+  },
+  "link.item.label.Projects": {
+    "message": "Projetos",
+    "description": "The label of footer link with label=Projects linking to /projects"
+  },
+  "link.item.label.My Brain": {
+    "message": "My Brain",
+    "description": "The label of footer link with label=My Brain linking to /my-brain/what-i-am-learning"
+  },
+  "link.item.label.Blog": {
+    "message": "Blog",
+    "description": "The label of footer link with label=Blog linking to /blog"
+  },
+  "link.item.label.GitHub": {
+    "message": "GitHub",
+    "description": "The label of footer link with label=GitHub linking to https://github.com/PauloHFS"
+  },
+  "link.item.label.LinkedIn": {
+    "message": "LinkedIn",
+    "description": "The label of footer link with label=LinkedIn linking to https://www.linkedin.com/in/paulohernane/"
+  },
+  "link.item.label.X (Twitter)": {
+    "message": "X (Twitter)",
+    "description": "The label of footer link with label=X (Twitter) linking to https://x.com/paulo_hfs"
+  },
+  "copyright": {
+    "message": "Copyright © 2026 Paulo Hernane Fontes e Silva.",
+    "description": "The footer copyright"
+  }
+}

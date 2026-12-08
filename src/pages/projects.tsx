@@ -1,79 +1,222 @@
+import Link from '@docusaurus/Link';
+import Translate, { translate } from '@docusaurus/Translate';
+import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import Layout from '@theme/Layout';
-import React, { useState } from 'react';
+import { useMemo, useState, type ReactNode } from 'react';
+
+import { PROJECTS, type SiteLocale } from '../data/projects';
 import styles from './projects.module.css';
 
-const projects = [
-  {
-    title: 'Projeto 1',
-    description: 'Descrição do projeto 1',
-    link: 'google.com',
-    stack: ['React', 'Node', 'MongoDB'],
-  },
-  {
-    title: 'Projeto 2',
-    description: 'Descrição do projeto',
-    link: 'google.com',
-    stack: ['React', 'Node', 'MongoDB'],
-  },
-];
+const ALL_STACKS = Array.from(
+  new Set(PROJECTS.flatMap(project => project.stack)),
+).sort((a, b) => a.localeCompare(b));
 
-const stack = projects
-  .map(({ stack }) => stack)
-  .flat()
-  .filter((value, index, self) => self.indexOf(value) === index);
+export default function ProjectsPage(): ReactNode {
+  const {
+    i18n: { currentLocale },
+  } = useDocusaurusContext();
+  const locale: SiteLocale = currentLocale === 'pt-BR' ? 'pt-BR' : 'en';
 
-export default () => {
-  const [stackSearch, setStackSearch] = useState('');
-  const [projectSearch, setProjectSearch] = useState('');
+  const [query, setQuery] = useState('');
+  const [selectedStacks, setSelectedStacks] = useState<string[]>([]);
 
-  const handleStackSearch = (event: React.ChangeEvent<HTMLInputElement>) => {
-    setStackSearch(event.target.value);
+  const toggleStack = (tech: string) => {
+    setSelectedStacks(prev =>
+      prev.includes(tech) ? prev.filter(item => item !== tech) : [...prev, tech],
+    );
   };
 
-  const handleProjectSearch = (event: React.ChangeEvent<HTMLInputElement>) => {
-    setProjectSearch(event.target.value);
+  const resetFilters = () => {
+    setQuery('');
+    setSelectedStacks([]);
   };
+
+  const filteredProjects = useMemo(() => {
+    const normalizedQuery = query.trim().toLowerCase();
+
+    return PROJECTS.filter(project => {
+      const matchesStack =
+        selectedStacks.length === 0 ||
+        selectedStacks.every(tech => project.stack.includes(tech));
+
+      if (!matchesStack) {
+        return false;
+      }
+
+      if (!normalizedQuery) {
+        return true;
+      }
+
+      const searchableText = [
+        project.title,
+        project.description[locale],
+        ...project.stack,
+      ]
+        .join(' ')
+        .toLowerCase();
+
+      return searchableText.includes(normalizedQuery);
+    });
+  }, [locale, query, selectedStacks]);
+
+  const hasActiveFilters = query.trim().length > 0 || selectedStacks.length > 0;
 
   return (
-    <Layout description="">
+    <Layout
+      title={translate({
+        id: 'projects.meta.title',
+        message: 'Projects',
+      })}
+      description={translate({
+        id: 'projects.meta.description',
+        message:
+          'Selected software, data engineering, homelab, and open-source projects by Paulo Hernane.',
+      })}
+    >
       <main className={styles.container}>
-        <div className={styles['filter-tab']}>
-          <h3>Stack</h3>
-          <div>
+        <header className={styles.header}>
+          <h1 className={styles.title}>
+            <Translate id="projects.title">Projects</Translate>
+          </h1>
+          <p className={styles.subtitle}>
+            <Translate id="projects.subtitle">
+              Products, R&amp;D work, self-hosted experiments, and open-source
+              repositories.
+            </Translate>
+          </p>
+        </header>
+
+        <section
+          className={styles.controls}
+          aria-label={translate({
+            id: 'projects.filters.ariaLabel',
+            message: 'Project filters',
+          })}
+        >
+          <div className={styles.searchRow}>
             <input
-              type="text"
-              name="stack-search"
-              id="stack-search"
-              onChange={handleStackSearch}
+              type="search"
+              className={styles.searchInput}
+              value={query}
+              onChange={event => setQuery(event.target.value)}
+              placeholder={translate({
+                id: 'projects.search.placeholder',
+                message: 'Search by project name, description, or stack...',
+              })}
+              aria-label={translate({
+                id: 'projects.search.ariaLabel',
+                message: 'Search projects',
+              })}
             />
+            {hasActiveFilters && (
+              <button
+                type="button"
+                className={styles.clearButton}
+                onClick={resetFilters}
+              >
+                <Translate id="projects.filters.clear">Clear filters</Translate>
+              </button>
+            )}
           </div>
-          <div>
-            {stack
-              .filter(name => name.toLowerCase().includes(stackSearch))
-              .map(name => (
-                <div key={name}>
-                  <span>{name}</span>
+
+          <div className={styles.filterChips}>
+            {ALL_STACKS.map(tech => {
+              const isActive = selectedStacks.includes(tech);
+              return (
+                <button
+                  key={tech}
+                  type="button"
+                  onClick={() => toggleStack(tech)}
+                  className={`${styles.filterChip} ${
+                    isActive ? styles.filterChipActive : ''
+                  }`}
+                  aria-pressed={isActive}
+                >
+                  {tech}
+                </button>
+              );
+            })}
+          </div>
+        </section>
+
+        <p className={styles.resultsCount}>
+          <Translate
+            id="projects.results.count"
+            values={{
+              shown: filteredProjects.length,
+              total: PROJECTS.length,
+            }}
+          >
+            {'Showing {shown} of {total} projects'}
+          </Translate>
+        </p>
+
+        {filteredProjects.length > 0 ? (
+          <section className={styles.grid}>
+            {filteredProjects.map(project => (
+              <article key={project.id} className={styles.card}>
+                <div className={styles.cardHeader}>
+                  <h2 className={styles.cardTitle}>{project.title}</h2>
+                  <span className={styles.statusBadge}>
+                    {project.status[locale]}
+                  </span>
                 </div>
-              ))}
-          </div>
-        </div>
-        <div className={styles['projects-display']}>
-          <h3>Projects</h3>
-          <input
-            type="text"
-            name="project-search"
-            id="project-search"
-            onChange={handleProjectSearch}
-          />
-          {projects
-            .filter(({ title }) => title.toLowerCase().includes(projectSearch))
-            .map(({ title }) => (
-              <div key={title}>
-                <h3>{title}</h3>
-              </div>
+
+                <p className={styles.cardDescription}>
+                  {project.description[locale]}
+                </p>
+
+                <div className={styles.stackRow}>
+                  {project.stack.map(tech => (
+                    <span key={tech} className={styles.stackChip}>
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+
+                <div className={styles.linksRow}>
+                  {project.links.map(link =>
+                    link.external ? (
+                      <a
+                        key={link.href}
+                        href={link.href}
+                        className={styles.projectLink}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        {link.label[locale]} ↗
+                      </a>
+                    ) : (
+                      <Link
+                        key={link.href}
+                        to={link.href}
+                        className={styles.projectLink}
+                      >
+                        {link.label[locale]} →
+                      </Link>
+                    ),
+                  )}
+                </div>
+              </article>
             ))}
-        </div>
+          </section>
+        ) : (
+          <div className={styles.emptyState}>
+            <p className={styles.emptyStateText}>
+              <Translate id="projects.empty.message">
+                No projects match your current search or stack filters.
+              </Translate>
+            </p>
+            <button
+              type="button"
+              className="button button--primary"
+              onClick={resetFilters}
+            >
+              <Translate id="projects.empty.reset">Reset filters</Translate>
+            </button>
+          </div>
+        )}
       </main>
     </Layout>
   );
-};
+}

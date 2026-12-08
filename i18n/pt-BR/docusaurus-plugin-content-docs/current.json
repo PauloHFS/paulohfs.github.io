@@ -1,0 +1,66 @@
+{
+  "version.label": {
+    "message": "Next",
+    "description": "The label for version current"
+  },
+  "sidebar.myBrainSidebar.category.Concurrent Programming": {
+    "message": "Programação Concorrente",
+    "description": "The label for category 'Concurrent Programming' in sidebar 'myBrainSidebar'"
+  },
+  "sidebar.myBrainSidebar.category.Data Science": {
+    "message": "Ciência de Dados",
+    "description": "The label for category 'Data Science' in sidebar 'myBrainSidebar'"
+  },
+  "sidebar.myBrainSidebar.category.Machine Learning": {
+    "message": "Machine Learning",
+    "description": "The label for category 'Machine Learning' in sidebar 'myBrainSidebar'"
+  },
+  "sidebar.myBrainSidebar.category.Machine Learning and Data Science from A to Z": {
+    "message": "Machine Learning and Data Science from A to Z",
+    "description": "The label for category 'Machine Learning and Data Science from A to Z' in sidebar 'myBrainSidebar'"
+  },
+  "sidebar.myBrainSidebar.category.Classification": {
+    "message": "Classificação",
+    "description": "The label for category 'Classification' in sidebar 'myBrainSidebar'"
+  },
+  "sidebar.myBrainSidebar.category.naive-bayes": {
+    "message": "Naive Bayes",
+    "description": "The label for category 'naive-bayes' in sidebar 'myBrainSidebar'"
+  },
+  "sidebar.myBrainSidebar.category.Data Pre-processing": {
+    "message": "Pré-processamento de Dados",
+    "description": "The label for category 'Data Pre-processing' in sidebar 'myBrainSidebar'"
+  },
+  "sidebar.myBrainSidebar.category.Machine Learning Specialist Course": {
+    "message": "Machine Learning Specialist Course",
+    "description": "The label for category 'Machine Learning Specialist Course' in sidebar 'myBrainSidebar'"
+  },
+  "sidebar.myBrainSidebar.category.Database": {
+    "message": "Banco de Dados",
+    "description": "The label for category 'Database' in sidebar 'myBrainSidebar'"
+  },
+  "sidebar.myBrainSidebar.category.Gamedev with Godot": {
+    "message": "Gamedev com Godot",
+    "description": "The label for category 'Gamedev with Godot' in sidebar 'myBrainSidebar'"
+  },
+  "sidebar.myBrainSidebar.category.Leet Code": {
+    "message": "Leet Code",
+    "description": "The label for category 'Leet Code' in sidebar 'myBrainSidebar'"
+  },
+  "sidebar.myBrainSidebar.category.Linux": {
+    "message": "Linux",
+    "description": "The label for category 'Linux' in sidebar 'myBrainSidebar'"
+  },
+  "sidebar.myBrainSidebar.category.Driver Development": {
+    "message": "Desenvolvimento de Drivers",
+    "description": "The label for category 'Driver Development' in sidebar 'myBrainSidebar'"
+  },
+  "sidebar.myBrainSidebar.category.Math": {
+    "message": "Matemática",
+    "description": "The label for category 'Math' in sidebar 'myBrainSidebar'"
+  },
+  "sidebar.myBrainSidebar.category.Probability": {
+    "message": "Probabilidade",
+    "description": "The label for category 'Probability' in sidebar 'myBrainSidebar'"
+  }
+}
