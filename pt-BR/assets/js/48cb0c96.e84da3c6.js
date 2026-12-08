@@ -1,0 +1,1 @@
+"use strict";(Array.isArray(globalThis.webpackChunkpaulohernane_me)?globalThis.webpackChunkpaulohernane_me:globalThis.webpackChunkpaulohernane_me=[]).push([[1634],{7541(a){a.exports=JSON.parse('{"metadata":{"permalink":"/pt-BR/blog","page":1,"postsPerPage":10,"totalPages":1,"totalCount":3,"blogDescription":"Blog","blogTitle":"Blog"}}')}}]);

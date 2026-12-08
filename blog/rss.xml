@@ -15,68 +15,68 @@
             <pubDate>Sat, 19 Jul 2025 00:00:00 GMT</pubDate>
             <description><![CDATA[Sempre quis ter um ambiente local confiável para testes, deploys, automações e fazer alguns experimentos. A ideia de montar meu próprio homelab surgiu da necessidade de ter mais controle sobre meus ambientes de desenvolvimento e de testar tecnologias de forma prática. Neste artigo, compartilho meu setup atual de homelab com o objetivo de inspirar outros desenvolvedores a montarem o seu próprio ambiente.]]></description>
             <content:encoded><![CDATA[<p>Sempre quis ter um ambiente local confiável para testes, deploys, automações e fazer alguns experimentos. A ideia de montar meu próprio homelab surgiu da necessidade de ter mais controle sobre meus ambientes de desenvolvimento e de testar tecnologias de forma prática. Neste artigo, compartilho meu setup atual de homelab com o objetivo de inspirar outros desenvolvedores a montarem o seu próprio ambiente.</p>
-<h2 class="anchor anchorWithStickyNavbar_LWe7" id="hardware">Hardware<a href="https://paulohfs.github.io/blog/homelab#hardware" class="hash-link" aria-label="Direct link to Hardware" title="Direct link to Hardware">​</a></h2>
+<h2 class="anchor anchorTargetStickyNavbar_n_uu" id="hardware">Hardware<a href="https://paulohfs.github.io/blog/homelab#hardware" class="hash-link" aria-label="Direct link to Hardware" title="Direct link to Hardware" translate="no">​</a></h2>
 <p>Depois de um tempão tentando conseguir a VPS Free da Oracle eu acabei comprando um Mini PC no Mercado Livre, não custou nem 1.000 reais. Aqui está os detalhes dele:</p>
 <ul>
-<li><strong>Máquina principal</strong>: Mini PC com as seguintes especificações:<!-- -->
+<li class=""><strong>Máquina principal</strong>: Mini PC com as seguintes especificações:<!-- -->
 <ul>
-<li>Intel Core i7-2600 (4 núcleos, 8 threads)</li>
-<li>16GB de RAM DDR3</li>
-<li>SSD de 480GB</li>
-<li>Placa-mãe com chipset H61</li>
+<li class="">Intel Core i7-2600 (4 núcleos, 8 threads)</li>
+<li class="">16GB de RAM DDR3</li>
+<li class="">SSD de 480GB</li>
+<li class="">Placa-mãe com chipset H61</li>
 </ul>
 </li>
 </ul>
 <p>O PC veio com um cooler bem ruim, só fui perceber quando fui rodar alguns modelos no Ollama, mas eu acabei trocando, vou comentar como foi isso num outro post.</p>
-<h2 class="anchor anchorWithStickyNavbar_LWe7" id="sistema-operacional-e-base">Sistema Operacional e Base<a href="https://paulohfs.github.io/blog/homelab#sistema-operacional-e-base" class="hash-link" aria-label="Direct link to Sistema Operacional e Base" title="Direct link to Sistema Operacional e Base">​</a></h2>
-<p>Como eu tenho apenas uma maquina, instalei direto o Ubuntu Server, hoje eu queria ter instalado o Fedora (não sou fã da canonnical), ou um proxmox.
+<h2 class="anchor anchorTargetStickyNavbar_n_uu" id="sistema-operacional-e-base">Sistema Operacional e Base<a href="https://paulohfs.github.io/blog/homelab#sistema-operacional-e-base" class="hash-link" aria-label="Direct link to Sistema Operacional e Base" title="Direct link to Sistema Operacional e Base" translate="no">​</a></h2>
+<p>Como eu tenho apenas uma maquina, instalei direto o Ubuntu Server, hoje eu queria ter instalado o Fedora (não sou fã da Canonical), ou um proxmox.
 A escolha do Ubuntu Server foi por costume mesmo, antes sempre subi VPS com ele. Agora mexendo com o Amazon Linux na AWS eu queria ter o Fedora Server, experimentar com podman, etc.</p>
 <ul>
-<li><strong>Distribuição</strong>: Ubuntu Server 24.04.2 LTS</li>
-<li><strong>Kernel</strong>: Linux 6.8.0-57-generic</li>
-<li><strong>Gerenciamento de serviços</strong>: Docker como plataforma principal, utilizando Docker Compose dentro do Protainer para orquestração dos containers e definição de serviços</li>
-<li><strong>Gerenciamento de pacotes e atualizações</strong>: uso de <code>apt</code>, <code>unattended-upgrades</code> configurado para atualizações automáticas de segurança</li>
+<li class=""><strong>Distribuição</strong>: Ubuntu Server 24.04.2 LTS</li>
+<li class=""><strong>Kernel</strong>: Linux 6.8.0-57-generic</li>
+<li class=""><strong>Gerenciamento de serviços</strong>: Docker como plataforma principal, utilizando Docker Compose dentro do Portainer para orquestração dos containers e definição de serviços</li>
+<li class=""><strong>Gerenciamento de pacotes e atualizações</strong>: uso de <code>apt</code>, <code>unattended-upgrades</code> configurado para atualizações automáticas de segurança</li>
 </ul>
-<h2 class="anchor anchorWithStickyNavbar_LWe7" id="rede-e-acesso">Rede e Acesso<a href="https://paulohfs.github.io/blog/homelab#rede-e-acesso" class="hash-link" aria-label="Direct link to Rede e Acesso" title="Direct link to Rede e Acesso">​</a></h2>
+<h2 class="anchor anchorTargetStickyNavbar_n_uu" id="rede-e-acesso">Rede e Acesso<a href="https://paulohfs.github.io/blog/homelab#rede-e-acesso" class="hash-link" aria-label="Direct link to Rede e Acesso" title="Direct link to Rede e Acesso" translate="no">​</a></h2>
 <ul>
-<li><strong>Interno</strong>: Tailscale para criação de uma VPN mesh entre meus dispositivos, permitindo acesso seguro via SSH e HTTP aos serviços internos.</li>
-<li><strong>Externo</strong>: Cloudflare Tunnel configurado com autenticação e DNS gerenciado via API do Cloudflare, garantindo acesso seguro a serviços públicos sem expor diretamente as portas do meu roteador.</li>
-<li><strong>Domínio</strong>: domínio próprio (02092000.xyz) gerenciado via Cloudflare, comprei esse dominio pois foi ~5 dolares e é um dominio fácil de lembrar pra mim, como é um homelab, não tem problema se não for um dominio .com.br ou algo assim. O domínio é usado para acessar os serviços públicos e também para o gerenciamento de DNS do Cloudflare.</li>
+<li class=""><strong>Interno</strong>: Tailscale para criação de uma VPN mesh entre meus dispositivos, permitindo acesso seguro via SSH e HTTP aos serviços internos.</li>
+<li class=""><strong>Externo</strong>: Cloudflare Tunnel configurado com autenticação e DNS gerenciado via API do Cloudflare, garantindo acesso seguro a serviços públicos sem expor diretamente as portas do meu roteador.</li>
+<li class=""><strong>Domínio</strong>: domínio próprio (02092000.xyz) gerenciado via Cloudflare, comprei esse dominio pois foi ~5 dolares e é um dominio fácil de lembrar pra mim, como é um homelab, não tem problema se não for um dominio .com.br ou algo assim. O domínio é usado para acessar os serviços públicos e também para o gerenciamento de DNS do Cloudflare.</li>
 </ul>
-<h2 class="anchor anchorWithStickyNavbar_LWe7" id="serviços-instalados">Serviços Instalados<a href="https://paulohfs.github.io/blog/homelab#servi%C3%A7os-instalados" class="hash-link" aria-label="Direct link to Serviços Instalados" title="Direct link to Serviços Instalados">​</a></h2>
+<h2 class="anchor anchorTargetStickyNavbar_n_uu" id="serviços-instalados">Serviços Instalados<a href="https://paulohfs.github.io/blog/homelab#servi%C3%A7os-instalados" class="hash-link" aria-label="Direct link to Serviços Instalados" title="Direct link to Serviços Instalados" translate="no">​</a></h2>
 <ul>
-<li><strong>Portainer</strong>: interface de gerenciamento para Docker, facilita o monitoramento e gerenciamento de containers</li>
-<li><strong>Traefik</strong>: reverse proxy com suporte a TLS automático via Let's Encrypt usando DNS challenge com Cloudflare, gerenciamento dinâmico de rotas</li>
-<li><strong>Watchtower</strong>: atualização automática de imagens Docker, com notificações configuradas por webhook (configurei para o Discord)</li>
-<li><strong>Prometheus</strong>: monitoramento de métricas do sistema e containers, com alertas configurados via webhook</li>
-<li><strong>Grafana</strong>: visualização de métricas do Prometheus, com dashboards personalizados para monitoramento de containers e serviços</li>
-<li><strong>Gitea</strong>: repositório Git auto-hospedado, usado para versionamento de scripts e automações (ainda estou configurado)</li>
-<li><strong>Ollama</strong>: execução de modelos LLM localmente, com suporte a vários modelos.</li>
-<li><strong>Vaultwarden</strong>: gerenciador de senhas auto-hospedado.</li>
-<li><strong>Pihole</strong>: bloqueador de anúncios e rastreadores, tenho DNS over HTTPS configurado nele também (ainda to configurando)</li>
+<li class=""><strong>Portainer</strong>: interface de gerenciamento para Docker, facilita o monitoramento e gerenciamento de containers</li>
+<li class=""><strong>Traefik</strong>: reverse proxy com suporte a TLS automático via Let's Encrypt usando DNS challenge com Cloudflare, gerenciamento dinâmico de rotas</li>
+<li class=""><strong>Watchtower</strong>: atualização automática de imagens Docker, com notificações configuradas por webhook (configurei para o Discord)</li>
+<li class=""><strong>Prometheus</strong>: monitoramento de métricas do sistema e containers, com alertas configurados via webhook</li>
+<li class=""><strong>Grafana</strong>: visualização de métricas do Prometheus, com dashboards personalizados para monitoramento de containers e serviços</li>
+<li class=""><strong>Gitea</strong>: repositório Git auto-hospedado, usado para versionamento de scripts e automações (ainda estou configurado)</li>
+<li class=""><strong>Ollama</strong>: execução de modelos LLM localmente, com suporte a vários modelos.</li>
+<li class=""><strong>Vaultwarden</strong>: gerenciador de senhas auto-hospedado.</li>
+<li class=""><strong>Pihole</strong>: bloqueador de anúncios e rastreadores, tenho DNS over HTTPS configurado nele também (ainda to configurando)</li>
 </ul>
-<h2 class="anchor anchorWithStickyNavbar_LWe7" id="organização-dos-containers">Organização dos Containers<a href="https://paulohfs.github.io/blog/homelab#organiza%C3%A7%C3%A3o-dos-containers" class="hash-link" aria-label="Direct link to Organização dos Containers" title="Direct link to Organização dos Containers">​</a></h2>
+<h2 class="anchor anchorTargetStickyNavbar_n_uu" id="organização-dos-containers">Organização dos Containers<a href="https://paulohfs.github.io/blog/homelab#organiza%C3%A7%C3%A3o-dos-containers" class="hash-link" aria-label="Direct link to Organização dos Containers" title="Direct link to Organização dos Containers" translate="no">​</a></h2>
 <ul>
-<li>Containers divididos em stacks (ex: dev, media, infra).</li>
-<li>Volumes persistentes organizados por serviço em <code>/homelab/&lt;stack&gt;/&lt;serviço&gt;</code>.</li>
-<li>Rede Docker customizada para isolamento de serviços críticos.</li>
-<li>Scripts de inicialização e atualização versionados em repositório Git privado.</li>
-<li>Backups manuais em disco externo, ainda estou avaliando como melhorar isso.</li>
+<li class="">Containers divididos em stacks (ex: dev, media, infra).</li>
+<li class="">Volumes persistentes organizados por serviço em <code>/homelab/&lt;stack&gt;/&lt;serviço&gt;</code>.</li>
+<li class="">Rede Docker customizada para isolamento de serviços críticos.</li>
+<li class="">Scripts de inicialização e atualização versionados em repositório Git privado.</li>
+<li class="">Backups manuais em disco externo, ainda estou avaliando como melhorar isso.</li>
 </ul>
-<h2 class="anchor anchorWithStickyNavbar_LWe7" id="segurança">Segurança<a href="https://paulohfs.github.io/blog/homelab#seguran%C3%A7a" class="hash-link" aria-label="Direct link to Segurança" title="Direct link to Segurança">​</a></h2>
+<h2 class="anchor anchorTargetStickyNavbar_n_uu" id="segurança">Segurança<a href="https://paulohfs.github.io/blog/homelab#seguran%C3%A7a" class="hash-link" aria-label="Direct link to Segurança" title="Direct link to Segurança" translate="no">​</a></h2>
 <ul>
-<li>Acesso SSH e painéis administrativos via Tailscale.</li>
-<li>Cloudflare Tunnel para evitar exposição de IP residencial</li>
-<li>TLS obrigatório em todos os serviços públicos com certificados renovados automaticamente</li>
-<li>Autenticação básica em serviços sensíveis, além de autenticação via token onde aplicável</li>
-<li>Firewall configurado para bloquear tráfego externo direto nas portas padrão</li>
+<li class="">Acesso SSH e painéis administrativos via Tailscale.</li>
+<li class="">Cloudflare Tunnel para evitar exposição de IP residencial</li>
+<li class="">TLS obrigatório em todos os serviços públicos com certificados renovados automaticamente</li>
+<li class="">Autenticação básica em serviços sensíveis, além de autenticação via token onde aplicável</li>
+<li class="">Firewall configurado para bloquear tráfego externo direto nas portas padrão</li>
 </ul>
-<h2 class="anchor anchorWithStickyNavbar_LWe7" id="considerações-finais">Considerações Finais<a href="https://paulohfs.github.io/blog/homelab#considera%C3%A7%C3%B5es-finais" class="hash-link" aria-label="Direct link to Considerações Finais" title="Direct link to Considerações Finais">​</a></h2>
+<h2 class="anchor anchorTargetStickyNavbar_n_uu" id="considerações-finais">Considerações Finais<a href="https://paulohfs.github.io/blog/homelab#considera%C3%A7%C3%B5es-finais" class="hash-link" aria-label="Direct link to Considerações Finais" title="Direct link to Considerações Finais" translate="no">​</a></h2>
 <p>Esse homelab tem sido essencial para meus testes com novas stacks, CI/CD e deploys rápidos. Ele serve como ambiente de experimentação, mas também já roda serviços úteis no meu dia a dia. Além de ser uma ótima forma de aprender mais sobre redes, segurança e automação, é um espaço onde posso testar ideias antes de levá-las à produção.</p>
 <p>Ainda pretendo:</p>
 <ul>
-<li>Centralizar logs com Loki + Grafana + Promtail</li>
-<li>Melhorar a governança de containers com rotinas de limpeza e alertas</li>
+<li class="">Centralizar logs com Loki + Grafana + Promtail</li>
+<li class="">Melhorar a governança de containers com rotinas de limpeza e alertas</li>
 </ul>]]></content:encoded>
             <category>homelab</category>
             <category>docker</category>
@@ -90,17 +90,17 @@ A escolha do Ubuntu Server foi por costume mesmo, antes sempre subi VPS com ele.
             <pubDate>Sun, 18 May 2025 00:00:00 GMT</pubDate>
             <description><![CDATA[Enfim domingo, essa semana foi doidera, foquei mais nas coisas do Lacina, Takeode e meu TCC, acabei não tendo tempo para trabalhar no meu Homelab.]]></description>
             <content:encoded><![CDATA[<p>Enfim domingo, essa semana foi doidera, foquei mais nas coisas do Lacina, Takeode e meu TCC, acabei não tendo tempo para trabalhar no meu Homelab.</p>
-<h3 class="anchor anchorWithStickyNavbar_LWe7" id="-lacina">🧪 LACINA<a href="https://paulohfs.github.io/blog/dev-log-2#-lacina" class="hash-link" aria-label="Direct link to 🧪 LACINA" title="Direct link to 🧪 LACINA">​</a></h3>
+<h3 class="anchor anchorTargetStickyNavbar_n_uu" id="-lacina">🧪 LACINA<a href="https://paulohfs.github.io/blog/dev-log-2#-lacina" class="hash-link" aria-label="Direct link to 🧪 LACINA" title="Direct link to 🧪 LACINA" translate="no">​</a></h3>
 <p>Essa semana eu fiquei validando a implementação que fiz semana passada em manipular Parquets com o PySpark, descobri alguns problemas que ainda não deu para executar a função no PySpark que eu escrevi, mas na quinta eu já descobri qual foi problema e nessa proxima semana eu já vou conseguir corrigir para continuar testando.</p>
 <p>Aprendi cada vez mais sobre o PySpark, acho que preciso tirar um tempo para focar apenas nele.</p>
-<p>Mais uma vez, estou trabado nessa atividade de transposição de dados, mas já estou quase lá. Preciso corrigir o código que escrevi e validar a execução.</p>
+<p>Mais uma vez, estou travado nessa atividade de transposição de dados, mas já estou quase lá. Preciso corrigir o código que escrevi e validar a execução.</p>
 <p>Acho que essa semana foi proveitosa, consegui aprender bem mais sobre os fluxos na nossa aplicação enquanto debugava o código.</p>
 <hr>
-<h3 class="anchor anchorWithStickyNavbar_LWe7" id="-takeode">🚀 Takeode<a href="https://paulohfs.github.io/blog/dev-log-2#-takeode" class="hash-link" aria-label="Direct link to 🚀 Takeode" title="Direct link to 🚀 Takeode">​</a></h3>
+<h3 class="anchor anchorTargetStickyNavbar_n_uu" id="-takeode">🚀 Takeode<a href="https://paulohfs.github.io/blog/dev-log-2#-takeode" class="hash-link" aria-label="Direct link to 🚀 Takeode" title="Direct link to 🚀 Takeode" translate="no">​</a></h3>
 <p>Essa semana eu tirei para criar uma nova codebase para um dos nosso projetos, o que nos levou para São Paulo na Campus Mobile. Subi um repositório novo com Expo + Supabase, baseado num boilerplate que encontrei no Github. Depois coloquei as rotas da aplicação antiga e configurei o ambiente local do Supabase. As coisas estão rodando, mas ainda precisa de bastante refatoração</p>
 <hr>
-<h3 class="anchor anchorWithStickyNavbar_LWe7" id="️-projetos-pessoais">🛠️ Projetos Pessoais<a href="https://paulohfs.github.io/blog/dev-log-2#%EF%B8%8F-projetos-pessoais" class="hash-link" aria-label="Direct link to 🛠️ Projetos Pessoais" title="Direct link to 🛠️ Projetos Pessoais">​</a></h3>
-<p>Essa semana eu não consegui trabalhar nos meu projetos pessoais fora o TCC. No TCC eu fiz algumas melhorias que meu orientado pediu depois de testar a v0 do projeto. Passei então meu tempo livre para fazer essas melhorias e testar o projeto. Creio que segunda eu vá lançar uma v0.1 do projeto para ele voltar a testar e ver o que mais precisa ser melhorado.
+<h3 class="anchor anchorTargetStickyNavbar_n_uu" id="️-projetos-pessoais">🛠️ Projetos Pessoais<a href="https://paulohfs.github.io/blog/dev-log-2#%EF%B8%8F-projetos-pessoais" class="hash-link" aria-label="Direct link to 🛠️ Projetos Pessoais" title="Direct link to 🛠️ Projetos Pessoais" translate="no">​</a></h3>
+<p>Essa semana eu não consegui trabalhar nos meu projetos pessoais fora o TCC. No TCC eu fiz algumas melhorias que meu orientador pediu depois de testar a v0 do projeto. Passei então meu tempo livre para fazer essas melhorias e testar o projeto. Creio que segunda eu vá lançar uma v0.1 do projeto para ele voltar a testar e ver o que mais precisa ser melhorado.
 No meu homelab eu apenas subi o glance para colocar no lugar do meu Dashy como dashboard. Também subi o emulatorjs mas não consegui configurar para ele identificar as ROMs que coloquei, ainda vou avaliar se as ROMs que estão erradas ou o emulatorjs que não tá configurado corretamente.</p>]]></content:encoded>
             <category>code</category>
             <category>programming</category>
@@ -112,71 +112,71 @@ No meu homelab eu apenas subi o glance para colocar no lugar do meu Dashy como d
             <link>https://paulohfs.github.io/blog/dev-log-1</link>
             <guid>https://paulohfs.github.io/blog/dev-log-1</guid>
             <pubDate>Fri, 09 May 2025 00:00:00 GMT</pubDate>
-            <description><![CDATA[Essa semana de foi intensa e cheia de aprendizados. Estou animado para compartilhar o que fiz, o que aprendi e o que ainda está pendente.]]></description>
-            <content:encoded><![CDATA[<p>Essa semana de foi intensa e cheia de aprendizados. Estou animado para compartilhar o que fiz, o que aprendi e o que ainda está pendente.
+            <description><![CDATA[Essa semana foi intensa e cheia de aprendizados. Estou animado para compartilhar o que fiz, o que aprendi e o que ainda está pendente.]]></description>
+            <content:encoded><![CDATA[<p>Essa semana foi intensa e cheia de aprendizados. Estou animado para compartilhar o que fiz, o que aprendi e o que ainda está pendente.
 Vamos lá!</p>
-<h3 class="anchor anchorWithStickyNavbar_LWe7" id="-lacina">🧪 LACINA<a href="https://paulohfs.github.io/blog/dev-log-1#-lacina" class="hash-link" aria-label="Direct link to 🧪 LACINA" title="Direct link to 🧪 LACINA">​</a></h3>
-<h4 class="anchor anchorWithStickyNavbar_LWe7" id="-concluído">✅ Concluído<a href="https://paulohfs.github.io/blog/dev-log-1#-conclu%C3%ADdo" class="hash-link" aria-label="Direct link to ✅ Concluído" title="Direct link to ✅ Concluído">​</a></h4>
+<h3 class="anchor anchorTargetStickyNavbar_n_uu" id="-lacina">🧪 LACINA<a href="https://paulohfs.github.io/blog/dev-log-1#-lacina" class="hash-link" aria-label="Direct link to 🧪 LACINA" title="Direct link to 🧪 LACINA" translate="no">​</a></h3>
+<h4 class="anchor anchorTargetStickyNavbar_n_uu" id="-concluído">✅ Concluído<a href="https://paulohfs.github.io/blog/dev-log-1#-conclu%C3%ADdo" class="hash-link" aria-label="Direct link to ✅ Concluído" title="Direct link to ✅ Concluído" translate="no">​</a></h4>
 <ul>
-<li>Esta semana trabalhei realizando a implementação de um novo recurso que permitirar os usuários do nosso sistema de ETL realizar a Transposição dos dados, ou seja, transformar linhas em colunas e vice-versa. Comecei pelo back end realizando a integração do código C# do nosso sistema com o Python do PySpark, que é a ferramenta que utilizamos para realizar o processamento dos dados. Ainda estou com um problema para fechar esse fluxo para avaliar a execução.</li>
+<li class="">Esta semana trabalhei realizando a implementação de um novo recurso que permitirá os usuários do nosso sistema de ETL realizar a Transposição dos dados, ou seja, transformar linhas em colunas e vice-versa. Comecei pelo back end realizando a integração do código C# do nosso sistema com o Python do PySpark, que é a ferramenta que utilizamos para realizar o processamento dos dados. Ainda estou com um problema para fechar esse fluxo para avaliar a execução.</li>
 </ul>
-<h4 class="anchor anchorWithStickyNavbar_LWe7" id="-aprendizado">📖 Aprendizado<a href="https://paulohfs.github.io/blog/dev-log-1#-aprendizado" class="hash-link" aria-label="Direct link to 📖 Aprendizado" title="Direct link to 📖 Aprendizado">​</a></h4>
+<h4 class="anchor anchorTargetStickyNavbar_n_uu" id="-aprendizado">📖 Aprendizado<a href="https://paulohfs.github.io/blog/dev-log-1#-aprendizado" class="hash-link" aria-label="Direct link to 📖 Aprendizado" title="Direct link to 📖 Aprendizado" translate="no">​</a></h4>
 <ul>
-<li>Com essa implementação, aprendi mais sobre Parquet, PySpark, Pandas, Polars e a diferença entre eles. Também aprendi mais sobre o funcionamento do nosso sistema de ETL e como ele se integra com o PySpark.</li>
-<li>Aprendi sobre processamento de dados em massa e como otimizar o desempenho do sistema.</li>
+<li class="">Com essa implementação, aprendi mais sobre Parquet, PySpark, Pandas, Polars e a diferença entre eles. Também aprendi mais sobre o funcionamento do nosso sistema de ETL e como ele se integra com o PySpark.</li>
+<li class="">Aprendi sobre processamento de dados em massa e como otimizar o desempenho do sistema.</li>
 </ul>
-<h4 class="anchor anchorWithStickyNavbar_LWe7" id="-pendências">📌 Pendências<a href="https://paulohfs.github.io/blog/dev-log-1#-pend%C3%AAncias" class="hash-link" aria-label="Direct link to 📌 Pendências" title="Direct link to 📌 Pendências">​</a></h4>
+<h4 class="anchor anchorTargetStickyNavbar_n_uu" id="-pendências">📌 Pendências<a href="https://paulohfs.github.io/blog/dev-log-1#-pend%C3%AAncias" class="hash-link" aria-label="Direct link to 📌 Pendências" title="Direct link to 📌 Pendências" translate="no">​</a></h4>
 <ul>
-<li>Fechar a integração do código C# com o PySpark.</li>
-<li>Realizar testes de desempenho e validação dos dados após a transposição.</li>
-<li>Criar a documentação do novo recurso.</li>
-<li>Criar o front end para o novo recurso.</li>
+<li class="">Fechar a integração do código C# com o PySpark.</li>
+<li class="">Realizar testes de desempenho e validação dos dados após a transposição.</li>
+<li class="">Criar a documentação do novo recurso.</li>
+<li class="">Criar o front end para o novo recurso.</li>
 </ul>
-<h4 class="anchor anchorWithStickyNavbar_LWe7" id="-observações">💭 Observações<a href="https://paulohfs.github.io/blog/dev-log-1#-observa%C3%A7%C3%B5es" class="hash-link" aria-label="Direct link to 💭 Observações" title="Direct link to 💭 Observações">​</a></h4>
+<h4 class="anchor anchorTargetStickyNavbar_n_uu" id="-observações">💭 Observações<a href="https://paulohfs.github.io/blog/dev-log-1#-observa%C3%A7%C3%B5es" class="hash-link" aria-label="Direct link to 💭 Observações" title="Direct link to 💭 Observações" translate="no">​</a></h4>
 <ul>
-<li>Sinto que demorei muito essas semana para decidir o que implementar como teste inicial, sinto que eu já deveria está realizando testes de desempenho e validação dos dados. Mas como é a primeira vez que estou implementando algo assim, acabei me perdendo um pouco no meio do caminho. Será meu objetivo da semana que vem.</li>
-</ul>
-<hr>
-<h3 class="anchor anchorWithStickyNavbar_LWe7" id="-takeode">🚀 Takeode<a href="https://paulohfs.github.io/blog/dev-log-1#-takeode" class="hash-link" aria-label="Direct link to 🚀 Takeode" title="Direct link to 🚀 Takeode">​</a></h3>
-<h4 class="anchor anchorWithStickyNavbar_LWe7" id="-concluído-1">✅ Concluído<a href="https://paulohfs.github.io/blog/dev-log-1#-conclu%C3%ADdo-1" class="hash-link" aria-label="Direct link to ✅ Concluído" title="Direct link to ✅ Concluído">​</a></h4>
-<ul>
-<li>Avancei com a construção do nosso site institucional, ainda tem muita coisa de design que a gente tem que ajustar, mas a estrutura básica já está pronta. O próximo passo é começar a trabalhar na parte de conteúdo e SEO.</li>
-<li>Também finalizei a integração do nosso site com o Google Analytics e o Google Search Console, para acompanhar o desempenho do site e as métricas de SEO. Mas ainda tá com um problema que ainda vou investigar.</li>
-<li>Dei uma avaliada em um repositório que é um starter de aplicativo com Expo + Supabase, que é a nossa stack de desenvolvimento. O repositório é bem legal e tem várias funcionalidades que podem ser úteis para o nosso projeto. Vou continuar explorando ele e ver como podemos integrar no nosso projeto.</li>
-</ul>
-<h4 class="anchor anchorWithStickyNavbar_LWe7" id="-aprendizado-1">📖 Aprendizado<a href="https://paulohfs.github.io/blog/dev-log-1#-aprendizado-1" class="hash-link" aria-label="Direct link to 📖 Aprendizado" title="Direct link to 📖 Aprendizado">​</a></h4>
-<ul>
-<li>Aprendi mais sobre SEO e como otimizar o site para os motores de busca. Também aprendi mais sobre o Google Analytics e o Google Search Console, como configurar e acompanhar as métricas do site.</li>
-</ul>
-<h4 class="anchor anchorWithStickyNavbar_LWe7" id="-pendências-1">📌 Pendências<a href="https://paulohfs.github.io/blog/dev-log-1#-pend%C3%AAncias-1" class="hash-link" aria-label="Direct link to 📌 Pendências" title="Direct link to 📌 Pendências">​</a></h4>
-<ul>
-<li>Ainda tenhos que trabalhar na finalização do site institucional.</li>
-</ul>
-<h4 class="anchor anchorWithStickyNavbar_LWe7" id="-observações-1">💭 Observações<a href="https://paulohfs.github.io/blog/dev-log-1#-observa%C3%A7%C3%B5es-1" class="hash-link" aria-label="Direct link to 💭 Observações" title="Direct link to 💭 Observações">​</a></h4>
-<ul>
-<li>Acho que o site institucional vai ficar bem legal, mas ainda tem muito trabalho pela frente. Estou animado para ver como ele vai ficar quando estiver pronto.</li>
-<li>Também estou animado para ver como o repositório do Expo + Supabase vai se integrar ao nosso projeto. Acredito que vai facilitar bastante o desenvolvimento e a manutenção do aplicativo.</li>
+<li class="">Sinto que demorei muito essa semana para decidir o que implementar como teste inicial, sinto que eu já deveria está realizando testes de desempenho e validação dos dados. Mas como é a primeira vez que estou implementando algo assim, acabei me perdendo um pouco no meio do caminho. Será meu objetivo da semana que vem.</li>
 </ul>
 <hr>
-<h3 class="anchor anchorWithStickyNavbar_LWe7" id="️-projetos-pessoais">🛠️ Projetos Pessoais<a href="https://paulohfs.github.io/blog/dev-log-1#%EF%B8%8F-projetos-pessoais" class="hash-link" aria-label="Direct link to 🛠️ Projetos Pessoais" title="Direct link to 🛠️ Projetos Pessoais">​</a></h3>
-<h4 class="anchor anchorWithStickyNavbar_LWe7" id="-concluído-2">✅ Concluído<a href="https://paulohfs.github.io/blog/dev-log-1#-conclu%C3%ADdo-2" class="hash-link" aria-label="Direct link to ✅ Concluído" title="Direct link to ✅ Concluído">​</a></h4>
+<h3 class="anchor anchorTargetStickyNavbar_n_uu" id="-takeode">🚀 Takeode<a href="https://paulohfs.github.io/blog/dev-log-1#-takeode" class="hash-link" aria-label="Direct link to 🚀 Takeode" title="Direct link to 🚀 Takeode" translate="no">​</a></h3>
+<h4 class="anchor anchorTargetStickyNavbar_n_uu" id="-concluído-1">✅ Concluído<a href="https://paulohfs.github.io/blog/dev-log-1#-conclu%C3%ADdo-1" class="hash-link" aria-label="Direct link to ✅ Concluído" title="Direct link to ✅ Concluído" translate="no">​</a></h4>
 <ul>
-<li>Troquei o cooler do meu homelab, que estava muito barulhento e não estava dando conta do calor do processador. O novo cooler é muito mais silencioso e eficiente, o que melhorou bastante o desempenho do homelab.</li>
-<li>Subi o jupyter no meu homelab e tô rodando alguns testes com ele, atualmente estou fazendo uma RAG com os chats que exportei do Whatsapp com meus amigos.</li>
+<li class="">Avancei com a construção do nosso site institucional, ainda tem muita coisa de design que a gente tem que ajustar, mas a estrutura básica já está pronta. O próximo passo é começar a trabalhar na parte de conteúdo e SEO.</li>
+<li class="">Também finalizei a integração do nosso site com o Google Analytics e o Google Search Console, para acompanhar o desempenho do site e as métricas de SEO. Mas ainda tá com um problema que ainda vou investigar.</li>
+<li class="">Dei uma avaliada em um repositório que é um starter de aplicativo com Expo + Supabase, que é a nossa stack de desenvolvimento. O repositório é bem legal e tem várias funcionalidades que podem ser úteis para o nosso projeto. Vou continuar explorando ele e ver como podemos integrar no nosso projeto.</li>
 </ul>
-<h4 class="anchor anchorWithStickyNavbar_LWe7" id="-aprendizado-2">📖 Aprendizado<a href="https://paulohfs.github.io/blog/dev-log-1#-aprendizado-2" class="hash-link" aria-label="Direct link to 📖 Aprendizado" title="Direct link to 📖 Aprendizado">​</a></h4>
+<h4 class="anchor anchorTargetStickyNavbar_n_uu" id="-aprendizado-1">📖 Aprendizado<a href="https://paulohfs.github.io/blog/dev-log-1#-aprendizado-1" class="hash-link" aria-label="Direct link to 📖 Aprendizado" title="Direct link to 📖 Aprendizado" translate="no">​</a></h4>
 <ul>
-<li>Aprendi mais sobre LangChain, LLMs, Vectors databases, Ollama, Jupyter e como integrar tudo isso com o meu homelab.</li>
-<li>Aprendi mais sobre o funcionamento do meu homelab e como otimizar o desempenho dele. Também aprendi mais sobre o funcionamento do cooler e como ele afeta o desempenho do processador.</li>
-<li>Aprendi a configurar o Alert do Grafana para me avisar quando a temperatura do processador passar de 80 graus, o que me ajudou a evitar problemas de superaquecimento.</li>
+<li class="">Aprendi mais sobre SEO e como otimizar o site para os motores de busca. Também aprendi mais sobre o Google Analytics e o Google Search Console, como configurar e acompanhar as métricas do site.</li>
 </ul>
-<h4 class="anchor anchorWithStickyNavbar_LWe7" id="-pendências-2">📌 Pendências<a href="https://paulohfs.github.io/blog/dev-log-1#-pend%C3%AAncias-2" class="hash-link" aria-label="Direct link to 📌 Pendências" title="Direct link to 📌 Pendências">​</a></h4>
+<h4 class="anchor anchorTargetStickyNavbar_n_uu" id="-pendências-1">📌 Pendências<a href="https://paulohfs.github.io/blog/dev-log-1#-pend%C3%AAncias-1" class="hash-link" aria-label="Direct link to 📌 Pendências" title="Direct link to 📌 Pendências" translate="no">​</a></h4>
 <ul>
-<li>Ainda tenho que configurar backups automáticos para o meu homelab, atualmente estou fazendo manualmente e não é muito prático.</li>
+<li class="">Ainda tenho que trabalhar na finalização do site institucional.</li>
 </ul>
-<h4 class="anchor anchorWithStickyNavbar_LWe7" id="-observações-2">💭 Observações<a href="https://paulohfs.github.io/blog/dev-log-1#-observa%C3%A7%C3%B5es-2" class="hash-link" aria-label="Direct link to 💭 Observações" title="Direct link to 💭 Observações">​</a></h4>
+<h4 class="anchor anchorTargetStickyNavbar_n_uu" id="-observações-1">💭 Observações<a href="https://paulohfs.github.io/blog/dev-log-1#-observa%C3%A7%C3%B5es-1" class="hash-link" aria-label="Direct link to 💭 Observações" title="Direct link to 💭 Observações" translate="no">​</a></h4>
 <ul>
-<li>Estou satisfeito com as melhorias que fiz no meu homelab e estou animado para continuar explorando novas tecnologias e otimizações.</li>
+<li class="">Acho que o site institucional vai ficar bem legal, mas ainda tem muito trabalho pela frente. Estou animado para ver como ele vai ficar quando estiver pronto.</li>
+<li class="">Também estou animado para ver como o repositório do Expo + Supabase vai se integrar ao nosso projeto. Acredito que vai facilitar bastante o desenvolvimento e a manutenção do aplicativo.</li>
+</ul>
+<hr>
+<h3 class="anchor anchorTargetStickyNavbar_n_uu" id="️-projetos-pessoais">🛠️ Projetos Pessoais<a href="https://paulohfs.github.io/blog/dev-log-1#%EF%B8%8F-projetos-pessoais" class="hash-link" aria-label="Direct link to 🛠️ Projetos Pessoais" title="Direct link to 🛠️ Projetos Pessoais" translate="no">​</a></h3>
+<h4 class="anchor anchorTargetStickyNavbar_n_uu" id="-concluído-2">✅ Concluído<a href="https://paulohfs.github.io/blog/dev-log-1#-conclu%C3%ADdo-2" class="hash-link" aria-label="Direct link to ✅ Concluído" title="Direct link to ✅ Concluído" translate="no">​</a></h4>
+<ul>
+<li class="">Troquei o cooler do meu homelab, que estava muito barulhento e não estava dando conta do calor do processador. O novo cooler é muito mais silencioso e eficiente, o que melhorou bastante o desempenho do homelab.</li>
+<li class="">Subi o jupyter no meu homelab e tô rodando alguns testes com ele, atualmente estou fazendo uma RAG com os chats que exportei do Whatsapp com meus amigos.</li>
+</ul>
+<h4 class="anchor anchorTargetStickyNavbar_n_uu" id="-aprendizado-2">📖 Aprendizado<a href="https://paulohfs.github.io/blog/dev-log-1#-aprendizado-2" class="hash-link" aria-label="Direct link to 📖 Aprendizado" title="Direct link to 📖 Aprendizado" translate="no">​</a></h4>
+<ul>
+<li class="">Aprendi mais sobre LangChain, LLMs, Vectors databases, Ollama, Jupyter e como integrar tudo isso com o meu homelab.</li>
+<li class="">Aprendi mais sobre o funcionamento do meu homelab e como otimizar o desempenho dele. Também aprendi mais sobre o funcionamento do cooler e como ele afeta o desempenho do processador.</li>
+<li class="">Aprendi a configurar o Alert do Grafana para me avisar quando a temperatura do processador passar de 80 graus, o que me ajudou a evitar problemas de superaquecimento.</li>
+</ul>
+<h4 class="anchor anchorTargetStickyNavbar_n_uu" id="-pendências-2">📌 Pendências<a href="https://paulohfs.github.io/blog/dev-log-1#-pend%C3%AAncias-2" class="hash-link" aria-label="Direct link to 📌 Pendências" title="Direct link to 📌 Pendências" translate="no">​</a></h4>
+<ul>
+<li class="">Ainda tenho que configurar backups automáticos para o meu homelab, atualmente estou fazendo manualmente e não é muito prático.</li>
+</ul>
+<h4 class="anchor anchorTargetStickyNavbar_n_uu" id="-observações-2">💭 Observações<a href="https://paulohfs.github.io/blog/dev-log-1#-observa%C3%A7%C3%B5es-2" class="hash-link" aria-label="Direct link to 💭 Observações" title="Direct link to 💭 Observações" translate="no">​</a></h4>
+<ul>
+<li class="">Estou satisfeito com as melhorias que fiz no meu homelab e estou animado para continuar explorando novas tecnologias e otimizações.</li>
 </ul>
 <p>Ainda teve muitas outras coisas que fiz essa semana mas acabei não anotando, então não vou lembrar de tudo. Mas no geral foi uma semana produtiva e cheia de aprendizados. Estou animado para ver o que a próxima semana vai trazer, vou tentar anotar mais as coisas que fiz e aprendi para compartilhar com vocês.</p>]]></content:encoded>
             <category>code</category>

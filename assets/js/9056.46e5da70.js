@@ -1,0 +1,1 @@
+(Array.isArray(globalThis.webpackChunkpaulohernane_me)?globalThis.webpackChunkpaulohernane_me:globalThis.webpackChunkpaulohernane_me=[]).push([[9056],{9056(){}}]);
