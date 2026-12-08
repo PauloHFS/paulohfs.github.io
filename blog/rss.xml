@@ -88,16 +88,13 @@ A escolha do Ubuntu Server foi por costume mesmo, antes sempre subi VPS com ele.
             <link>https://paulohfs.github.io/blog/dev-log-2</link>
             <guid>https://paulohfs.github.io/blog/dev-log-2</guid>
             <pubDate>Sun, 18 May 2025 00:00:00 GMT</pubDate>
-            <description><![CDATA[Enfim domingo, essa semana foi doidera, foquei mais nas coisas do Lacina, Takeode e meu TCC, acabei não tendo tempo para trabalhar no meu Homelab.]]></description>
-            <content:encoded><![CDATA[<p>Enfim domingo, essa semana foi doidera, foquei mais nas coisas do Lacina, Takeode e meu TCC, acabei não tendo tempo para trabalhar no meu Homelab.</p>
+            <description><![CDATA[Enfim domingo, essa semana foi doidera, foquei mais nas coisas do Lacina e meu TCC, acabei não tendo tempo para trabalhar no meu Homelab.]]></description>
+            <content:encoded><![CDATA[<p>Enfim domingo, essa semana foi doidera, foquei mais nas coisas do Lacina e meu TCC, acabei não tendo tempo para trabalhar no meu Homelab.</p>
 <h3 class="anchor anchorTargetStickyNavbar_n_uu" id="-lacina">🧪 LACINA<a href="https://paulohfs.github.io/blog/dev-log-2#-lacina" class="hash-link" aria-label="Direct link to 🧪 LACINA" title="Direct link to 🧪 LACINA" translate="no">​</a></h3>
 <p>Essa semana eu fiquei validando a implementação que fiz semana passada em manipular Parquets com o PySpark, descobri alguns problemas que ainda não deu para executar a função no PySpark que eu escrevi, mas na quinta eu já descobri qual foi problema e nessa proxima semana eu já vou conseguir corrigir para continuar testando.</p>
 <p>Aprendi cada vez mais sobre o PySpark, acho que preciso tirar um tempo para focar apenas nele.</p>
 <p>Mais uma vez, estou travado nessa atividade de transposição de dados, mas já estou quase lá. Preciso corrigir o código que escrevi e validar a execução.</p>
 <p>Acho que essa semana foi proveitosa, consegui aprender bem mais sobre os fluxos na nossa aplicação enquanto debugava o código.</p>
-<hr>
-<h3 class="anchor anchorTargetStickyNavbar_n_uu" id="-takeode">🚀 Takeode<a href="https://paulohfs.github.io/blog/dev-log-2#-takeode" class="hash-link" aria-label="Direct link to 🚀 Takeode" title="Direct link to 🚀 Takeode" translate="no">​</a></h3>
-<p>Essa semana eu tirei para criar uma nova codebase para um dos nosso projetos, o que nos levou para São Paulo na Campus Mobile. Subi um repositório novo com Expo + Supabase, baseado num boilerplate que encontrei no Github. Depois coloquei as rotas da aplicação antiga e configurei o ambiente local do Supabase. As coisas estão rodando, mas ainda precisa de bastante refatoração</p>
 <hr>
 <h3 class="anchor anchorTargetStickyNavbar_n_uu" id="️-projetos-pessoais">🛠️ Projetos Pessoais<a href="https://paulohfs.github.io/blog/dev-log-2#%EF%B8%8F-projetos-pessoais" class="hash-link" aria-label="Direct link to 🛠️ Projetos Pessoais" title="Direct link to 🛠️ Projetos Pessoais" translate="no">​</a></h3>
 <p>Essa semana eu não consegui trabalhar nos meu projetos pessoais fora o TCC. No TCC eu fiz algumas melhorias que meu orientador pediu depois de testar a v0 do projeto. Passei então meu tempo livre para fazer essas melhorias e testar o projeto. Creio que segunda eu vá lançar uma v0.1 do projeto para ele voltar a testar e ver o que mais precisa ser melhorado.
@@ -137,44 +134,23 @@ Vamos lá!</p>
 <li class="">Sinto que demorei muito essa semana para decidir o que implementar como teste inicial, sinto que eu já deveria está realizando testes de desempenho e validação dos dados. Mas como é a primeira vez que estou implementando algo assim, acabei me perdendo um pouco no meio do caminho. Será meu objetivo da semana que vem.</li>
 </ul>
 <hr>
-<h3 class="anchor anchorTargetStickyNavbar_n_uu" id="-takeode">🚀 Takeode<a href="https://paulohfs.github.io/blog/dev-log-1#-takeode" class="hash-link" aria-label="Direct link to 🚀 Takeode" title="Direct link to 🚀 Takeode" translate="no">​</a></h3>
-<h4 class="anchor anchorTargetStickyNavbar_n_uu" id="-concluído-1">✅ Concluído<a href="https://paulohfs.github.io/blog/dev-log-1#-conclu%C3%ADdo-1" class="hash-link" aria-label="Direct link to ✅ Concluído" title="Direct link to ✅ Concluído" translate="no">​</a></h4>
-<ul>
-<li class="">Avancei com a construção do nosso site institucional, ainda tem muita coisa de design que a gente tem que ajustar, mas a estrutura básica já está pronta. O próximo passo é começar a trabalhar na parte de conteúdo e SEO.</li>
-<li class="">Também finalizei a integração do nosso site com o Google Analytics e o Google Search Console, para acompanhar o desempenho do site e as métricas de SEO. Mas ainda tá com um problema que ainda vou investigar.</li>
-<li class="">Dei uma avaliada em um repositório que é um starter de aplicativo com Expo + Supabase, que é a nossa stack de desenvolvimento. O repositório é bem legal e tem várias funcionalidades que podem ser úteis para o nosso projeto. Vou continuar explorando ele e ver como podemos integrar no nosso projeto.</li>
-</ul>
-<h4 class="anchor anchorTargetStickyNavbar_n_uu" id="-aprendizado-1">📖 Aprendizado<a href="https://paulohfs.github.io/blog/dev-log-1#-aprendizado-1" class="hash-link" aria-label="Direct link to 📖 Aprendizado" title="Direct link to 📖 Aprendizado" translate="no">​</a></h4>
-<ul>
-<li class="">Aprendi mais sobre SEO e como otimizar o site para os motores de busca. Também aprendi mais sobre o Google Analytics e o Google Search Console, como configurar e acompanhar as métricas do site.</li>
-</ul>
-<h4 class="anchor anchorTargetStickyNavbar_n_uu" id="-pendências-1">📌 Pendências<a href="https://paulohfs.github.io/blog/dev-log-1#-pend%C3%AAncias-1" class="hash-link" aria-label="Direct link to 📌 Pendências" title="Direct link to 📌 Pendências" translate="no">​</a></h4>
-<ul>
-<li class="">Ainda tenho que trabalhar na finalização do site institucional.</li>
-</ul>
-<h4 class="anchor anchorTargetStickyNavbar_n_uu" id="-observações-1">💭 Observações<a href="https://paulohfs.github.io/blog/dev-log-1#-observa%C3%A7%C3%B5es-1" class="hash-link" aria-label="Direct link to 💭 Observações" title="Direct link to 💭 Observações" translate="no">​</a></h4>
-<ul>
-<li class="">Acho que o site institucional vai ficar bem legal, mas ainda tem muito trabalho pela frente. Estou animado para ver como ele vai ficar quando estiver pronto.</li>
-<li class="">Também estou animado para ver como o repositório do Expo + Supabase vai se integrar ao nosso projeto. Acredito que vai facilitar bastante o desenvolvimento e a manutenção do aplicativo.</li>
-</ul>
-<hr>
 <h3 class="anchor anchorTargetStickyNavbar_n_uu" id="️-projetos-pessoais">🛠️ Projetos Pessoais<a href="https://paulohfs.github.io/blog/dev-log-1#%EF%B8%8F-projetos-pessoais" class="hash-link" aria-label="Direct link to 🛠️ Projetos Pessoais" title="Direct link to 🛠️ Projetos Pessoais" translate="no">​</a></h3>
-<h4 class="anchor anchorTargetStickyNavbar_n_uu" id="-concluído-2">✅ Concluído<a href="https://paulohfs.github.io/blog/dev-log-1#-conclu%C3%ADdo-2" class="hash-link" aria-label="Direct link to ✅ Concluído" title="Direct link to ✅ Concluído" translate="no">​</a></h4>
+<h4 class="anchor anchorTargetStickyNavbar_n_uu" id="-concluído-1">✅ Concluído<a href="https://paulohfs.github.io/blog/dev-log-1#-conclu%C3%ADdo-1" class="hash-link" aria-label="Direct link to ✅ Concluído" title="Direct link to ✅ Concluído" translate="no">​</a></h4>
 <ul>
 <li class="">Troquei o cooler do meu homelab, que estava muito barulhento e não estava dando conta do calor do processador. O novo cooler é muito mais silencioso e eficiente, o que melhorou bastante o desempenho do homelab.</li>
 <li class="">Subi o jupyter no meu homelab e tô rodando alguns testes com ele, atualmente estou fazendo uma RAG com os chats que exportei do Whatsapp com meus amigos.</li>
 </ul>
-<h4 class="anchor anchorTargetStickyNavbar_n_uu" id="-aprendizado-2">📖 Aprendizado<a href="https://paulohfs.github.io/blog/dev-log-1#-aprendizado-2" class="hash-link" aria-label="Direct link to 📖 Aprendizado" title="Direct link to 📖 Aprendizado" translate="no">​</a></h4>
+<h4 class="anchor anchorTargetStickyNavbar_n_uu" id="-aprendizado-1">📖 Aprendizado<a href="https://paulohfs.github.io/blog/dev-log-1#-aprendizado-1" class="hash-link" aria-label="Direct link to 📖 Aprendizado" title="Direct link to 📖 Aprendizado" translate="no">​</a></h4>
 <ul>
 <li class="">Aprendi mais sobre LangChain, LLMs, Vectors databases, Ollama, Jupyter e como integrar tudo isso com o meu homelab.</li>
 <li class="">Aprendi mais sobre o funcionamento do meu homelab e como otimizar o desempenho dele. Também aprendi mais sobre o funcionamento do cooler e como ele afeta o desempenho do processador.</li>
 <li class="">Aprendi a configurar o Alert do Grafana para me avisar quando a temperatura do processador passar de 80 graus, o que me ajudou a evitar problemas de superaquecimento.</li>
 </ul>
-<h4 class="anchor anchorTargetStickyNavbar_n_uu" id="-pendências-2">📌 Pendências<a href="https://paulohfs.github.io/blog/dev-log-1#-pend%C3%AAncias-2" class="hash-link" aria-label="Direct link to 📌 Pendências" title="Direct link to 📌 Pendências" translate="no">​</a></h4>
+<h4 class="anchor anchorTargetStickyNavbar_n_uu" id="-pendências-1">📌 Pendências<a href="https://paulohfs.github.io/blog/dev-log-1#-pend%C3%AAncias-1" class="hash-link" aria-label="Direct link to 📌 Pendências" title="Direct link to 📌 Pendências" translate="no">​</a></h4>
 <ul>
 <li class="">Ainda tenho que configurar backups automáticos para o meu homelab, atualmente estou fazendo manualmente e não é muito prático.</li>
 </ul>
-<h4 class="anchor anchorTargetStickyNavbar_n_uu" id="-observações-2">💭 Observações<a href="https://paulohfs.github.io/blog/dev-log-1#-observa%C3%A7%C3%B5es-2" class="hash-link" aria-label="Direct link to 💭 Observações" title="Direct link to 💭 Observações" translate="no">​</a></h4>
+<h4 class="anchor anchorTargetStickyNavbar_n_uu" id="-observações-1">💭 Observações<a href="https://paulohfs.github.io/blog/dev-log-1#-observa%C3%A7%C3%B5es-1" class="hash-link" aria-label="Direct link to 💭 Observações" title="Direct link to 💭 Observações" translate="no">​</a></h4>
 <ul>
 <li class="">Estou satisfeito com as melhorias que fiz no meu homelab e estou animado para continuar explorando novas tecnologias e otimizações.</li>
 </ul>
