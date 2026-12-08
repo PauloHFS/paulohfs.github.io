@@ -1,41 +1,39 @@
-# Website
+# paulohfs.github.io
 
-This website is built using [Docusaurus 2](https://docusaurus.io/), a modern static website generator.
+Personal website, blog, and digital garden (**My Brain**) built with [Docusaurus 3](https://docusaurus.io/) and TypeScript, supporting both **English (`en`)** and **Brazilian Portuguese (`pt-BR`)**.
 
-### Installation
+## Requirements
 
-```
-$ yarn
-```
+- Node.js `>= 20` (CI uses Node 24)
+- `pnpm` (`10.x`)
 
-### Local Development
+## Commands
 
-```
-$ yarn start
-```
+Install dependencies:
 
-This command starts a local development server and opens up a browser window. Most changes are reflected live without having to restart the server.
-
-### Build
-
-```
-$ yarn build
+```bash
+pnpm install
 ```
 
-This command generates static content into the `build` directory and can be served using any static contents hosting service.
+Run local development server:
 
-### Deployment
+```bash
+# Default locale (en)
+pnpm start
 
-Using SSH:
-
-```
-$ USE_SSH=true yarn deploy
-```
-
-Not using SSH:
-
-```
-$ GIT_USER=<Your GitHub username> yarn deploy
+# Brazilian Portuguese locale (pt-BR)
+pnpm start:pt
 ```
 
-If you are using GitHub pages for hosting, this command is a convenient way to build the website and push to the `gh-pages` branch.
+Typecheck and production build (builds all configured locales into `build/`):
+
+```bash
+pnpm typecheck
+pnpm build
+```
+
+Serve the production build locally:
+
+```bash
+pnpm serve
+```
