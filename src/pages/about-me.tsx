@@ -19,20 +19,6 @@ interface StackGroup {
 
 const EXPERIENCES: ExperienceItem[] = [
   {
-    title: 'Takeode',
-    subtitle: (
-      <Translate id="about.exp.takeode.subtitle">
-        Co-founder &amp; CTO
-      </Translate>
-    ),
-    description: (
-      <Translate id="about.exp.takeode.description">
-        Leading architecture and product development for web and mobile
-        applications using Expo, React Native, Supabase, TypeScript, and SEO.
-      </Translate>
-    ),
-  },
-  {
     title: 'LACINA / UFCG',
     subtitle: (
       <Translate id="about.exp.lacina.subtitle">
@@ -116,7 +102,7 @@ export default function AboutMe(): ReactNode {
       description={translate({
         id: 'about.meta.description',
         message:
-          'About Paulo Hernane Fontes e Silva — Software Engineer, Co-founder & CTO at Takeode, Computer Science at UFCG.',
+          'About Paulo Hernane Fontes e Silva — Software Engineer, Computer Science at UFCG.',
       })}
     >
       <main className={styles.container}>
@@ -132,14 +118,14 @@ export default function AboutMe(): ReactNode {
             <h1 className={styles.name}>Paulo Hernane Fontes e Silva</h1>
             <p className={styles.role}>
               <Translate id="about.header.role">
-                Software Engineer · Co-founder &amp; CTO @ Takeode
+                Software Engineer
               </Translate>
             </p>
             <p className={styles.intro}>
               <Translate id="about.header.intro">
                 Software engineer based in Campina Grande, Paraíba, Brazil.
                 Computer Science student at UFCG with R&amp;D experience at
-                LACINA/UFCG, building web and mobile products at Takeode while
+                LACINA/UFCG, building web and mobile products while
                 experimenting with data engineering and self-hosted
                 infrastructure.
               </Translate>

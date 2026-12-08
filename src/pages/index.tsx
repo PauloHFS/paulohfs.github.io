@@ -64,7 +64,7 @@ function HomepageHeader(): ReactNode {
         <h1 className={styles.title}>Paulo Hernane</h1>
         <p className={styles.tagline}>
           <Translate id="home.hero.tagline">
-            Software Engineer · Co-founder &amp; CTO @ Takeode
+            Software Engineer
           </Translate>
         </p>
         <p className={styles.bio}>
@@ -112,7 +112,7 @@ export default function Home(): ReactNode {
       description={translate({
         id: 'home.meta.description',
         message:
-          'Paulo Hernane — Software Engineer, Co-founder & CTO at Takeode. Technical notes, dev logs, and projects.',
+          'Paulo Hernane — Software Engineer. Technical notes, dev logs, and projects.',
       })}
     >
       <HomepageHeader />

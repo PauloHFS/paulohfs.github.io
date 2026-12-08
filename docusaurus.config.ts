@@ -6,7 +6,7 @@ import rehypeKatex from 'rehype-katex';
 
 const config: Config = {
   title: 'Paulo Hernane',
-  tagline: 'Software Engineer · Co-founder & CTO @ Takeode',
+  tagline: 'Software Engineer',
   favicon: 'img/favicon.ico',
 
   url: 'https://paulohfs.github.io',
@@ -88,7 +88,7 @@ const config: Config = {
       {
         name: 'keywords',
         content:
-          'Paulo Hernane, Software Engineer, Takeode, Full Stack, Data Engineering, Homelab, Digital Garden',
+          'Paulo Hernane, Software Engineer, Full Stack, Data Engineering, Homelab, Digital Garden',
       },
       {
         name: 'twitter:card',

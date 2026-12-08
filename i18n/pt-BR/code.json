@@ -1,10 +1,4 @@
 {
-  "about.exp.takeode.subtitle": {
-    "message": "Cofundador & CTO"
-  },
-  "about.exp.takeode.description": {
-    "message": "Liderando arquitetura e desenvolvimento de produtos web e mobile com Expo, React Native, Supabase, TypeScript e SEO."
-  },
   "about.exp.lacina.subtitle": {
     "message": "P&D em Engenharia de Software e Dados"
   },
@@ -33,13 +27,13 @@
     "message": "Sobre mim"
   },
   "about.meta.description": {
-    "message": "Sobre Paulo Hernane Fontes e Silva — Engenheiro de Software, cofundador e CTO na Takeode, Ciência da Computação na UFCG."
+    "message": "Sobre Paulo Hernane Fontes e Silva — Engenheiro de Software, Ciência da Computação na UFCG."
   },
   "about.header.role": {
-    "message": "Engenheiro de Software · Cofundador & CTO @ Takeode"
+    "message": "Engenheiro de Software"
   },
   "about.header.intro": {
-    "message": "Engenheiro de software baseado em Campina Grande, Paraíba, Brasil. Estudante de Ciência da Computação na UFCG com experiência em P&D no LACINA/UFCG, construindo produtos web e mobile na Takeode enquanto exploro engenharia de dados e infraestrutura self-hosted."
+    "message": "Engenheiro de software baseado em Campina Grande, Paraíba, Brasil. Estudante de Ciência da Computação na UFCG com experiência em P&D no LACINA/UFCG, construindo produtos web e mobile enquanto exploro engenharia de dados e infraestrutura self-hosted."
   },
   "about.experience.title": {
     "message": "Experiência & Foco"
@@ -87,7 +81,7 @@
     "message": "Engenheiro de Software · Campina Grande, Brasil"
   },
   "home.hero.tagline": {
-    "message": "Engenheiro de Software · Cofundador & CTO @ Takeode"
+    "message": "Engenheiro de Software"
   },
   "home.hero.bio": {
     "message": "Construo produtos de software web e mobile, pipelines de dados e infraestrutura self-hosted. Aqui compartilho minhas notas técnicas, dev logs e projetos."
@@ -105,7 +99,7 @@
     "message": "Sobre mim"
   },
   "home.meta.description": {
-    "message": "Paulo Hernane — Engenheiro de Software, cofundador e CTO na Takeode. Notas técnicas, dev logs e projetos."
+    "message": "Paulo Hernane — Engenheiro de Software. Notas técnicas, dev logs e projetos."
   },
   "home.social.label": {
     "message": "Me encontre em:"

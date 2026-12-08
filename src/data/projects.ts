@@ -22,30 +22,6 @@ export interface Project {
 
 export const PROJECTS: Project[] = [
   {
-    id: 'takeode',
-    title: 'Takeode',
-    description: {
-      en: 'Software studio and digital product development where I work as Co-founder and CTO, building web platforms and mobile apps.',
-      'pt-BR':
-        'Estúdio de software e desenvolvimento de produtos digitais onde atuo como cofundador e CTO, criando plataformas web e aplicativos mobile.',
-    },
-    stack: ['Expo', 'React Native', 'Supabase', 'TypeScript', 'Next.js'],
-    status: {
-      en: 'Active',
-      'pt-BR': 'Ativo',
-    },
-    links: [
-      {
-        label: {
-          en: 'Visit website',
-          'pt-BR': 'Visitar site',
-        },
-        href: 'https://takeode.com',
-        external: true,
-      },
-    ],
-  },
-  {
     id: 'homelab',
     title: 'Self-Hosted Homelab',
     description: {
