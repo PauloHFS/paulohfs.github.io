@@ -1,6 +1,6 @@
 ---
-id: Inter-Process Communication
-title: inter-process-communication
+id: inter-process-communication
+title: Inter-Process Communication
 tags:
   - Distributed Systems
   - Inter-Process Communication

@@ -10,7 +10,7 @@ Godot has a built-in pausing system that can be used to pause the game. This is 
 3. add the pause menu to the scene tree and hidden it.
 4. Add the following code to the script of the main scene.
 
-    ```gd
+    ```gdscript
     func pause():
         get_tree().paused = true
         $PauseMenu.show()
