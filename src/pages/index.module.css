@@ -1,5 +1,5 @@
 .hero {
-  padding: 4.5rem 1.5rem 3.5rem;
+  padding: 4.5rem 1.5rem 3rem;
   max-width: 1120px;
   margin: 0 auto;
   display: flex;
@@ -11,45 +11,34 @@
 
 .heroContent {
   flex: 1;
-  max-width: 620px;
-}
-
-.badge {
-  display: inline-block;
-  padding: 0.3rem 0.75rem;
-  margin-bottom: 1rem;
-  border-radius: 999px;
-  font-size: 0.85rem;
-  font-weight: 600;
-  background-color: var(--site-chip-bg);
-  color: var(--site-chip-text);
-  border: 1px solid var(--site-card-border);
+  max-width: 640px;
 }
 
 .title {
-  font-size: clamp(2.25rem, 4vw, 3.25rem);
-  line-height: 1.1;
-  margin-bottom: 0.6rem;
+  font-size: clamp(2.5rem, 4.5vw, 3.75rem);
+  line-height: 1.05;
+  margin-bottom: 0.65rem;
 }
 
 .tagline {
-  font-size: 1.2rem;
+  font-size: 1.15rem;
   font-weight: 600;
   color: var(--ifm-color-primary);
-  margin-bottom: 1rem;
+  margin-bottom: 1.15rem;
 }
 
 .bio {
   font-size: 1.05rem;
   line-height: 1.65;
   color: var(--site-muted-text);
-  margin-bottom: 1.75rem;
+  max-width: 58ch;
+  margin-bottom: 1.85rem;
 }
 
 .actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.75rem;
+  gap: 0.85rem;
 }
 
 .avatarWrapper {
@@ -57,30 +46,147 @@
 }
 
 .avatar {
-  border-radius: 50%;
+  border-radius: 20px;
   object-fit: cover;
-  border: 3px solid var(--site-card-border);
-  box-shadow: 0 12px 32px rgba(37, 99, 235, 0.16);
+  border: 1px solid var(--site-card-border);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.22);
 }
 
 .main {
   max-width: 1120px;
   margin: 0 auto;
-  padding: 1rem 1.5rem 4rem;
+  padding: 1rem 1.5rem 4.5rem;
 }
 
-.highlightsGrid {
+.section {
+  padding-top: 2.5rem;
+  border-top: 1px solid var(--site-card-border);
+  margin-bottom: 3rem;
+}
+
+.section:last-child {
+  margin-bottom: 0;
+}
+
+.sectionHeader {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.sectionTitle {
+  font-size: 1.5rem;
+  margin-bottom: 0;
+}
+
+.sectionLink {
+  font-size: 0.92rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.featuredGrid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1.25rem;
-  margin-bottom: 2.5rem;
 }
 
-.card {
+.projectCard {
   display: flex;
   flex-direction: column;
   padding: 1.5rem;
-  border-radius: 14px;
+  border-radius: 12px;
+  background-color: var(--site-card-bg);
+  border: 1px solid var(--site-card-border);
+  transition: border-color 0.2s ease;
+}
+
+.projectCard:hover {
+  border-color: var(--site-card-hover-border);
+}
+
+.projectHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.65rem;
+}
+
+.projectTitle {
+  font-size: 1.12rem;
+  line-height: 1.3;
+  margin-bottom: 0;
+}
+
+.statusBadge {
+  flex-shrink: 0;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  font-family: var(--ifm-font-family-monospace);
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.statusActive {
+  background-color: var(--site-status-active-bg);
+  color: var(--site-status-active-text);
+}
+
+.statusRd {
+  background-color: var(--site-status-rd-bg);
+  color: var(--site-status-rd-text);
+}
+
+.statusExperiment {
+  background-color: var(--site-status-exp-bg);
+  color: var(--site-status-exp-text);
+}
+
+.statusOngoing {
+  background-color: var(--site-status-ongoing-bg);
+  color: var(--site-status-ongoing-text);
+}
+
+.projectDescription {
+  font-size: 0.93rem;
+  line-height: 1.6;
+  color: var(--site-muted-text);
+  margin-bottom: 1.15rem;
+  flex: 1;
+}
+
+.stackRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 1.15rem;
+}
+
+.stackChip {
+  padding: 0.2rem 0.5rem;
+  border-radius: 5px;
+  font-family: var(--ifm-font-family-monospace);
+  font-size: 0.75rem;
+  font-weight: 500;
+  background-color: var(--site-chip-bg);
+  color: var(--site-chip-text);
+  border: 1px solid var(--site-chip-border);
+}
+
+.exploreGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.exploreCard {
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem;
+  border-radius: 12px;
   background-color: var(--site-card-bg);
   border: 1px solid var(--site-card-border);
   text-decoration: none;
@@ -88,22 +194,22 @@
   transition: border-color 0.2s ease, transform 0.2s ease;
 }
 
-.card:hover {
+.exploreCard:hover {
   border-color: var(--site-card-hover-border);
   transform: translateY(-2px);
   text-decoration: none;
   color: inherit;
 }
 
-.cardTitle {
+.exploreTitle {
   font-size: 1.15rem;
-  margin-bottom: 0.5rem;
+  margin-bottom: 0.45rem;
   color: var(--ifm-heading-color);
 }
 
-.cardDescription {
-  font-size: 0.95rem;
-  line-height: 1.55;
+.exploreDescription {
+  font-size: 0.94rem;
+  line-height: 1.6;
   color: var(--site-muted-text);
   margin-bottom: 1rem;
   flex: 1;
@@ -113,48 +219,39 @@
   font-size: 0.9rem;
   font-weight: 600;
   color: var(--ifm-color-primary);
+  align-self: flex-start;
 }
 
-.socialRow {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 1rem 1.75rem;
-  padding-top: 1.5rem;
-  border-top: 1px solid var(--site-card-border);
-  font-size: 0.95rem;
-}
-
-.socialLabel {
-  color: var(--site-muted-text);
-  font-weight: 500;
-}
-
-.socialLink {
-  font-weight: 600;
-}
-
-@media screen and (max-width: 900px) {
-  .highlightsGrid {
+@media screen and (max-width: 960px) {
+  .featuredGrid {
     grid-template-columns: 1fr;
   }
 }
 
 @media screen and (max-width: 768px) {
   .hero {
-    padding: 3rem 1.25rem 2.5rem;
-    flex-flow: column-reverse nowrap;
-    text-align: center;
-    gap: 2rem;
+    padding: 2.75rem 1.25rem 2.25rem;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+    gap: 1.75rem;
+  }
+
+  .exploreGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .avatarWrapper {
+    display: none;
   }
 
   .actions {
-    justify-content: center;
+    width: 100%;
   }
 
-  .avatar {
-    width: 190px;
-    height: 190px;
+  .actions :global(.button) {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
   }
 }

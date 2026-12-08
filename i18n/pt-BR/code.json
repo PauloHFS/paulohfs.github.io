@@ -5,11 +5,17 @@
   "about.exp.lacina.description": {
     "message": "Atuação em pipelines de ETL e processamento de dados em larga escala, integrando serviços backend em C# com PySpark e Parquet."
   },
+  "about.exp.lacina.link": {
+    "message": "Ler Dev Log 1"
+  },
   "about.exp.homelab.subtitle": {
     "message": "Laboratório Self-Hosted & Jardim Digital"
   },
   "about.exp.homelab.description": {
     "message": "Mantendo um servidor pessoal em Mini PC com Docker, Traefik, Tailscale, Cloudflare Tunnel, Prometheus, Grafana e Ollama, além de notas de estudo públicas."
+  },
+  "about.exp.homelab.link": {
+    "message": "Ler post do Homelab"
   },
   "about.stack.backend": {
     "message": "Linguagens & Backend"
@@ -18,7 +24,7 @@
     "message": "Frontend & Mobile"
   },
   "about.stack.data": {
-    "message": "Dados & IA"
+    "message": "IA & Dados"
   },
   "about.stack.infra": {
     "message": "Infraestrutura & DevOps"
@@ -27,13 +33,13 @@
     "message": "Sobre mim"
   },
   "about.meta.description": {
-    "message": "Sobre Paulo Hernane Fontes e Silva — Engenheiro de Software, Ciência da Computação na UFCG."
+    "message": "Sobre Paulo Hernane Fontes e Silva — AI Engineer, Ciência da Computação na UFCG."
   },
   "about.header.role": {
-    "message": "Engenheiro de Software"
+    "message": "AI Engineer"
   },
   "about.header.intro": {
-    "message": "Engenheiro de software baseado em Campina Grande, Paraíba, Brasil. Estudante de Ciência da Computação na UFCG com experiência em P&D no LACINA/UFCG, construindo produtos web e mobile enquanto exploro engenharia de dados e infraestrutura self-hosted."
+    "message": "AI Engineer baseado no Brasil 🇧🇷, disponível para trabalho remoto. Estudante de Ciência da Computação na UFCG com experiência em P&D com pipelines de dados em larga escala no LACINA/UFCG, construindo sistemas com LLMs, fluxos de RAG e infraestrutura de IA self-hosted."
   },
   "about.experience.title": {
     "message": "Experiência & Foco"
@@ -50,6 +56,15 @@
   "about.connect.blog": {
     "message": "Ler o Blog"
   },
+  "home.featured.title": {
+    "message": "Trabalhos em Destaque"
+  },
+  "home.featured.viewAll": {
+    "message": "Todos os projetos"
+  },
+  "home.explore.title": {
+    "message": "Notas & Escrita"
+  },
   "home.highlights.brain.title": {
     "message": "My Brain"
   },
@@ -57,16 +72,16 @@
     "message": "Jardim digital com mais de 60 notas técnicas de estudo sobre bancos de dados, Linux, programação concorrente, machine learning, matemática e Godot."
   },
   "home.highlights.brain.cta": {
-    "message": "Explorar notas →"
+    "message": "Explorar notas"
   },
   "home.highlights.blog.title": {
     "message": "Blog & Dev Logs"
   },
   "home.highlights.blog.description": {
-    "message": "Dev logs semanais, reflexões de engenharia e mergulhos práticos em infraestrutura de homelab, pipelines de dados e criação de produtos."
+    "message": "Dev logs semanais, reflexões de engenharia e mergulhos práticos em experimentos de IA, pipelines de dados e infraestrutura de homelab self-hosted."
   },
   "home.highlights.blog.cta": {
-    "message": "Ler publicações →"
+    "message": "Ler publicações"
   },
   "home.highlights.projects.title": {
     "message": "Projetos"
@@ -78,13 +93,13 @@
     "message": "Ver projetos →"
   },
   "home.hero.badge": {
-    "message": "Engenheiro de Software · Campina Grande, Brasil"
+    "message": "AI Engineer · Brasil 🇧🇷 · Remoto"
   },
   "home.hero.tagline": {
-    "message": "Engenheiro de Software"
+    "message": "AI Engineer · Brasil 🇧🇷 · Remoto"
   },
   "home.hero.bio": {
-    "message": "Construo produtos de software web e mobile, pipelines de dados e infraestrutura self-hosted. Aqui compartilho minhas notas técnicas, dev logs e projetos."
+    "message": "Construo aplicações com LLMs, pipelines de RAG, fluxos de dados e infraestrutura de IA self-hosted. Aqui compartilho minhas notas técnicas, dev logs e projetos."
   },
   "home.hero.cta.brain": {
     "message": "Explorar My Brain"
@@ -93,13 +108,13 @@
     "message": "Ler o Blog"
   },
   "home.hero.cta.projects": {
-    "message": "Projetos"
+    "message": "Explorar Projetos"
   },
   "home.hero.cta.about": {
     "message": "Sobre mim"
   },
   "home.meta.description": {
-    "message": "Paulo Hernane — Engenheiro de Software. Notas técnicas, dev logs e projetos."
+    "message": "Paulo Hernane — AI Engineer. Notas técnicas, dev logs e projetos."
   },
   "home.social.label": {
     "message": "Me encontre em:"
@@ -131,8 +146,23 @@
   "projects.results.count": {
     "message": "Exibindo {shown} de {total} projetos"
   },
+  "projects.category.all": {
+    "message": "Todos"
+  },
+  "projects.category.aiData": {
+    "message": "IA & Dados"
+  },
+  "projects.category.infra": {
+    "message": "Infra & Homelab"
+  },
+  "projects.category.webOss": {
+    "message": "Web & Open Source"
+  },
+  "projects.category.ariaLabel": {
+    "message": "Filtrar por categoria"
+  },
   "projects.empty.message": {
-    "message": "Nenhum projeto encontrado para a busca ou filtros selecionados."
+    "message": "Nenhum projeto corresponde à sua busca ou filtro de categoria atual."
   },
   "projects.empty.reset": {
     "message": "Redefinir filtros"

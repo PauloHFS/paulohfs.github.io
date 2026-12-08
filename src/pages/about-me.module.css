@@ -1,7 +1,7 @@
 .container {
-  max-width: 960px;
+  max-width: 980px;
   margin: 0 auto;
-  padding: 3rem 1.5rem 4rem;
+  padding: 3rem 1.5rem 4.5rem;
 }
 
 .header {
@@ -9,20 +9,20 @@
   align-items: center;
   gap: 2rem;
   margin-bottom: 3rem;
-  padding-bottom: 2rem;
+  padding-bottom: 2.25rem;
   border-bottom: 1px solid var(--site-card-border);
 }
 
 .avatar {
-  border-radius: 50%;
+  border-radius: 18px;
   object-fit: cover;
   flex-shrink: 0;
-  border: 2px solid var(--site-card-border);
+  border: 1px solid var(--site-card-border);
 }
 
 .name {
-  font-size: 2.1rem;
-  margin-bottom: 0.3rem;
+  font-size: clamp(1.85rem, 3vw, 2.35rem);
+  margin-bottom: 0.35rem;
 }
 
 .role {
@@ -36,11 +36,16 @@
   font-size: 1rem;
   line-height: 1.65;
   color: var(--site-muted-text);
+  max-width: 64ch;
   margin-bottom: 0;
 }
 
 .section {
-  margin-bottom: 3rem;
+  margin-bottom: 3.25rem;
+}
+
+.section:last-child {
+  margin-bottom: 0;
 }
 
 .sectionTitle {
@@ -50,34 +55,59 @@
 
 .experienceGrid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1.25rem;
 }
 
 .card {
-  padding: 1.35rem;
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem;
   border-radius: 12px;
   background-color: var(--site-card-bg);
   border: 1px solid var(--site-card-border);
 }
 
-.cardTitle {
-  font-size: 1.1rem;
+.cardHeader {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
   margin-bottom: 0.25rem;
 }
 
+.cardTitle {
+  font-size: 1.15rem;
+  margin-bottom: 0;
+}
+
+.cardPeriod {
+  font-family: var(--ifm-font-family-monospace);
+  font-size: 0.78rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--site-muted-text);
+  white-space: nowrap;
+}
+
 .cardSubtitle {
-  font-size: 0.85rem;
+  font-size: 0.88rem;
   font-weight: 600;
   color: var(--ifm-color-primary);
-  margin-bottom: 0.65rem;
+  margin-bottom: 0.75rem;
 }
 
 .cardText {
-  font-size: 0.93rem;
-  line-height: 1.55;
+  font-size: 0.94rem;
+  line-height: 1.6;
   color: var(--site-muted-text);
-  margin-bottom: 0;
+  margin-bottom: 1.1rem;
+  flex: 1;
+}
+
+.cardLink {
+  font-size: 0.9rem;
+  font-weight: 600;
+  align-self: flex-start;
 }
 
 .stackGrid {
@@ -87,7 +117,7 @@
 }
 
 .stackGroup {
-  padding: 1.25rem;
+  padding: 1.35rem;
   border-radius: 12px;
   background-color: var(--site-card-bg);
   border: 1px solid var(--site-card-border);
@@ -95,29 +125,31 @@
 
 .stackTitle {
   font-size: 1rem;
-  margin-bottom: 0.75rem;
+  margin-bottom: 0.85rem;
 }
 
 .chips {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
+  gap: 0.45rem;
 }
 
 .chip {
   display: inline-block;
-  padding: 0.28rem 0.65rem;
-  border-radius: 999px;
-  font-size: 0.82rem;
-  font-weight: 600;
+  padding: 0.25rem 0.58rem;
+  border-radius: 6px;
+  font-family: var(--ifm-font-family-monospace);
+  font-size: 0.78rem;
+  font-weight: 500;
   background-color: var(--site-chip-bg);
   color: var(--site-chip-text);
+  border: 1px solid var(--site-chip-border);
 }
 
 .connectList {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.75rem;
+  gap: 0.85rem;
 }
 
 @media screen and (max-width: 900px) {
@@ -133,6 +165,13 @@
 @media screen and (max-width: 640px) {
   .header {
     flex-direction: column;
-    text-align: center;
+    align-items: flex-start;
+    text-align: left;
+    gap: 1.25rem;
+  }
+
+  .avatar {
+    width: 84px;
+    height: 84px;
   }
 }

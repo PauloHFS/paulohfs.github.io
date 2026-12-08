@@ -7,8 +7,11 @@ import styles from './about-me.module.css';
 
 interface ExperienceItem {
   title: string;
+  period: string;
   subtitle: ReactNode;
   description: ReactNode;
+  linkTo: string;
+  linkLabel: ReactNode;
 }
 
 interface StackGroup {
@@ -20,6 +23,7 @@ interface StackGroup {
 const EXPERIENCES: ExperienceItem[] = [
   {
     title: 'LACINA / UFCG',
+    period: '2024 — 2025',
     subtitle: (
       <Translate id="about.exp.lacina.subtitle">
         Software &amp; Data Engineering R&amp;D
@@ -31,9 +35,14 @@ const EXPERIENCES: ExperienceItem[] = [
         integrating C# backend services with PySpark and Parquet.
       </Translate>
     ),
+    linkTo: '/blog/dev-log-1',
+    linkLabel: (
+      <Translate id="about.exp.lacina.link">Read Dev Log 1</Translate>
+    ),
   },
   {
     title: 'Homelab & My Brain',
+    period: 'Ongoing',
     subtitle: (
       <Translate id="about.exp.homelab.subtitle">
         Self-Hosted Lab &amp; Digital Garden
@@ -46,35 +55,33 @@ const EXPERIENCES: ExperienceItem[] = [
         study notes.
       </Translate>
     ),
+    linkTo: '/blog/homelab',
+    linkLabel: (
+      <Translate id="about.exp.homelab.link">Read Homelab post</Translate>
+    ),
   },
 ];
 
 const STACK_GROUPS: StackGroup[] = [
   {
-    id: 'backend',
-    title: (
-      <Translate id="about.stack.backend">Languages &amp; Backend</Translate>
-    ),
-    items: ['TypeScript', 'Node.js', 'Python', 'C#', 'PHP', 'SQL'],
-  },
-  {
-    id: 'frontend',
-    title: (
-      <Translate id="about.stack.frontend">Frontend &amp; Mobile</Translate>
-    ),
-    items: ['React', 'React Native / Expo', 'Next.js', 'Supabase'],
-  },
-  {
     id: 'data',
-    title: <Translate id="about.stack.data">Data &amp; AI</Translate>,
+    title: <Translate id="about.stack.data">AI &amp; Data</Translate>,
     items: [
+      'Ollama / LangChain',
+      'RAG',
       'PySpark',
       'Pandas',
       'Polars',
       'Parquet',
       'Jupyter',
-      'Ollama / LangChain',
     ],
+  },
+  {
+    id: 'backend',
+    title: (
+      <Translate id="about.stack.backend">Languages &amp; Backend</Translate>
+    ),
+    items: ['Python', 'TypeScript', 'Node.js', 'C#', 'PHP', 'SQL'],
   },
   {
     id: 'infra',
@@ -90,6 +97,13 @@ const STACK_GROUPS: StackGroup[] = [
       'GitHub Actions',
     ],
   },
+  {
+    id: 'frontend',
+    title: (
+      <Translate id="about.stack.frontend">Frontend &amp; Mobile</Translate>
+    ),
+    items: ['React', 'React Native / Expo', 'Next.js', 'Supabase'],
+  },
 ];
 
 export default function AboutMe(): ReactNode {
@@ -102,7 +116,7 @@ export default function AboutMe(): ReactNode {
       description={translate({
         id: 'about.meta.description',
         message:
-          'About Paulo Hernane Fontes e Silva — Software Engineer, Computer Science at UFCG.',
+          'About Paulo Hernane Fontes e Silva — AI Engineer, Computer Science at UFCG.',
       })}
     >
       <main className={styles.container}>
@@ -111,23 +125,22 @@ export default function AboutMe(): ReactNode {
             className={styles.avatar}
             src="https://github.com/PauloHFS.png"
             alt="Paulo Hernane"
-            width={120}
-            height={120}
+            width={116}
+            height={116}
+            loading="eager"
+            decoding="async"
           />
           <div>
             <h1 className={styles.name}>Paulo Hernane Fontes e Silva</h1>
             <p className={styles.role}>
-              <Translate id="about.header.role">
-                Software Engineer
-              </Translate>
+              <Translate id="about.header.role">AI Engineer</Translate>
             </p>
             <p className={styles.intro}>
               <Translate id="about.header.intro">
-                Software engineer based in Campina Grande, Paraíba, Brazil.
-                Computer Science student at UFCG with R&amp;D experience at
-                LACINA/UFCG, building web and mobile products while
-                experimenting with data engineering and self-hosted
-                infrastructure.
+                AI Engineer based in Brazil 🇧🇷, available for remote work.
+                Computer Science student at UFCG with R&amp;D experience in
+                large-scale data pipelines at LACINA/UFCG, building LLM-powered
+                systems, RAG workflows, and self-hosted AI infrastructure.
               </Translate>
             </p>
           </div>
@@ -142,9 +155,15 @@ export default function AboutMe(): ReactNode {
           <div className={styles.experienceGrid}>
             {EXPERIENCES.map(item => (
               <article key={item.title} className={styles.card}>
-                <h3 className={styles.cardTitle}>{item.title}</h3>
+                <div className={styles.cardHeader}>
+                  <h3 className={styles.cardTitle}>{item.title}</h3>
+                  <span className={styles.cardPeriod}>{item.period}</span>
+                </div>
                 <p className={styles.cardSubtitle}>{item.subtitle}</p>
                 <p className={styles.cardText}>{item.description}</p>
+                <Link className={styles.cardLink} to={item.linkTo}>
+                  {item.linkLabel} <span aria-hidden="true">→</span>
+                </Link>
               </article>
             ))}
           </div>
@@ -182,6 +201,7 @@ export default function AboutMe(): ReactNode {
               rel="noopener noreferrer"
             >
               GitHub
+              <span className="sr-only"> (opens in new tab)</span>
             </a>
             <a
               className="button button--secondary"
@@ -190,6 +210,7 @@ export default function AboutMe(): ReactNode {
               rel="noopener noreferrer"
             >
               LinkedIn
+              <span className="sr-only"> (opens in new tab)</span>
             </a>
             <a
               className="button button--secondary"
@@ -198,13 +219,8 @@ export default function AboutMe(): ReactNode {
               rel="noopener noreferrer"
             >
               X (@paulo_hfs)
+              <span className="sr-only"> (opens in new tab)</span>
             </a>
-            <Link className="button button--outline button--primary" to="/projects">
-              <Translate id="about.connect.projects">View Projects</Translate>
-            </Link>
-            <Link className="button button--outline button--primary" to="/blog">
-              <Translate id="about.connect.blog">Read the Blog</Translate>
-            </Link>
           </div>
         </section>
       </main>

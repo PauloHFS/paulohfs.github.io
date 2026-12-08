@@ -1,7 +1,7 @@
 .container {
   max-width: 1120px;
   margin: 0 auto;
-  padding: 3rem 1.5rem 4rem;
+  padding: 3rem 1.5rem 4.5rem;
 }
 
 .header {
@@ -9,13 +9,14 @@
 }
 
 .title {
-  font-size: 2.25rem;
+  font-size: clamp(2rem, 3.5vw, 2.5rem);
   margin-bottom: 0.45rem;
 }
 
 .subtitle {
   font-size: 1.05rem;
   color: var(--site-muted-text);
+  max-width: 60ch;
   margin-bottom: 0;
 }
 
@@ -23,7 +24,7 @@
   display: flex;
   flex-direction: column;
   gap: 1rem;
-  margin-bottom: 2rem;
+  margin-bottom: 1.5rem;
   padding: 1.25rem;
   border-radius: 12px;
   background-color: var(--site-card-bg);
@@ -40,7 +41,7 @@
 .searchInput {
   flex: 1;
   min-width: 220px;
-  padding: 0.65rem 0.9rem;
+  padding: 0.7rem 0.95rem;
   border-radius: 8px;
   border: 1px solid var(--site-card-border);
   background-color: var(--ifm-background-color);
@@ -54,7 +55,8 @@
 }
 
 .clearButton {
-  padding: 0.55rem 0.9rem;
+  min-height: 40px;
+  padding: 0.55rem 0.95rem;
   border-radius: 8px;
   border: 1px solid var(--site-card-border);
   background: transparent;
@@ -75,15 +77,16 @@
 }
 
 .filterChip {
-  padding: 0.3rem 0.7rem;
+  padding: 0.45rem 0.9rem;
   border-radius: 999px;
   border: 1px solid var(--site-card-border);
   background-color: transparent;
   color: var(--site-muted-text);
-  font-size: 0.82rem;
+  font-size: 0.86rem;
   font-weight: 600;
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition: border-color 0.15s ease, color 0.15s ease,
+    background-color 0.15s ease;
 }
 
 .filterChip:hover {
@@ -94,17 +97,19 @@
 .filterChipActive {
   background-color: var(--ifm-color-primary);
   border-color: var(--ifm-color-primary);
-  color: #ffffff;
+  color: var(--site-on-primary);
 }
 
 .filterChipActive:hover {
-  color: #ffffff;
+  color: var(--site-on-primary);
 }
 
 .resultsCount {
-  font-size: 0.9rem;
+  font-family: var(--ifm-font-family-monospace);
+  font-size: 0.84rem;
+  font-variant-numeric: tabular-nums;
   color: var(--site-muted-text);
-  margin-bottom: 1rem;
+  margin-bottom: 1.15rem;
 }
 
 .grid {
@@ -117,7 +122,7 @@
   display: flex;
   flex-direction: column;
   padding: 1.5rem;
-  border-radius: 14px;
+  border-radius: 12px;
   background-color: var(--site-card-bg);
   border: 1px solid var(--site-card-border);
   transition: border-color 0.2s ease;
@@ -142,19 +147,38 @@
 
 .statusBadge {
   flex-shrink: 0;
-  padding: 0.2rem 0.6rem;
+  padding: 0.22rem 0.6rem;
   border-radius: 999px;
-  font-size: 0.76rem;
-  font-weight: 700;
-  background-color: var(--site-chip-bg);
-  color: var(--site-chip-text);
+  font-family: var(--ifm-font-family-monospace);
+  font-size: 0.74rem;
+  font-weight: 600;
+}
+
+.statusActive {
+  background-color: var(--site-status-active-bg);
+  color: var(--site-status-active-text);
+}
+
+.statusRd {
+  background-color: var(--site-status-rd-bg);
+  color: var(--site-status-rd-text);
+}
+
+.statusExperiment {
+  background-color: var(--site-status-exp-bg);
+  color: var(--site-status-exp-text);
+}
+
+.statusOngoing {
+  background-color: var(--site-status-ongoing-bg);
+  color: var(--site-status-ongoing-text);
 }
 
 .cardDescription {
   font-size: 0.95rem;
   line-height: 1.6;
   color: var(--site-muted-text);
-  margin-bottom: 1rem;
+  margin-bottom: 1.15rem;
   flex: 1;
 }
 
@@ -166,31 +190,36 @@
 }
 
 .stackChip {
-  padding: 0.22rem 0.58rem;
-  border-radius: 6px;
-  font-size: 0.78rem;
-  font-weight: 600;
+  padding: 0.22rem 0.55rem;
+  border-radius: 5px;
+  font-family: var(--ifm-font-family-monospace);
+  font-size: 0.76rem;
+  font-weight: 500;
   background-color: var(--site-chip-bg);
   color: var(--site-chip-text);
+  border: 1px solid var(--site-chip-border);
 }
 
 .linksRow {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.75rem;
-  padding-top: 0.85rem;
+  gap: 1rem;
+  padding-top: 0.9rem;
   border-top: 1px solid var(--site-card-border);
 }
 
 .projectLink {
   font-size: 0.9rem;
   font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
 }
 
 .emptyState {
   text-align: center;
   padding: 3rem 1.5rem;
-  border-radius: 14px;
+  border-radius: 12px;
   background-color: var(--site-card-bg);
   border: 1px dashed var(--site-card-border);
 }
@@ -203,5 +232,13 @@
 @media screen and (max-width: 820px) {
   .grid {
     grid-template-columns: 1fr;
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .filterChip,
+  .clearButton,
+  .projectLink {
+    min-height: 44px;
   }
 }

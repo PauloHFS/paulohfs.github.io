@@ -6,7 +6,7 @@ import rehypeKatex from 'rehype-katex';
 
 const config: Config = {
   title: 'Paulo Hernane',
-  tagline: 'Software Engineer',
+  tagline: 'AI Engineer',
   favicon: 'img/favicon.ico',
 
   url: 'https://paulohfs.github.io',
@@ -16,6 +16,13 @@ const config: Config = {
   projectName: 'paulohfs.github.io',
 
   trailingSlash: false,
+
+  stylesheets: [
+    {
+      href: 'https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap',
+      type: 'text/css',
+    },
+  ],
 
   onBrokenLinks: 'throw',
 
@@ -88,7 +95,7 @@ const config: Config = {
       {
         name: 'keywords',
         content:
-          'Paulo Hernane, Software Engineer, Full Stack, Data Engineering, Homelab, Digital Garden',
+          'Paulo Hernane, AI Engineer, LLMs, RAG, Data Engineering, Python, Ollama, Homelab, Digital Garden',
       },
       {
         name: 'twitter:card',

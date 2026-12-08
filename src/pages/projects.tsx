@@ -1,15 +1,65 @@
 import Link from '@docusaurus/Link';
+import { useHistory, useLocation } from '@docusaurus/router';
 import Translate, { translate } from '@docusaurus/Translate';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import Layout from '@theme/Layout';
-import { useMemo, useState, type ReactNode } from 'react';
+import { useMemo, type ReactNode } from 'react';
 
 import { PROJECTS, type SiteLocale } from '../data/projects';
 import styles from './projects.module.css';
 
-const ALL_STACKS = Array.from(
-  new Set(PROJECTS.flatMap(project => project.stack)),
-).sort((a, b) => a.localeCompare(b));
+type CategoryId = 'all' | 'ai-data' | 'infra' | 'web-oss';
+
+const PROJECT_CATEGORIES: Record<string, Exclude<CategoryId, 'all'>[]> = {
+  'local-rag': ['ai-data', 'infra'],
+  'lacina-etl': ['ai-data'],
+  homelab: ['infra'],
+  'digital-garden': ['web-oss'],
+  'github-repositories': ['web-oss'],
+};
+
+const CATEGORIES: Array<{ id: CategoryId; label: ReactNode }> = [
+  {
+    id: 'all',
+    label: <Translate id="projects.category.all">All</Translate>,
+  },
+  {
+    id: 'ai-data',
+    label: <Translate id="projects.category.aiData">AI &amp; Data</Translate>,
+  },
+  {
+    id: 'infra',
+    label: (
+      <Translate id="projects.category.infra">Infra &amp; Homelab</Translate>
+    ),
+  },
+  {
+    id: 'web-oss',
+    label: <Translate id="projects.category.webOss">Web &amp; OSS</Translate>,
+  },
+];
+
+function getStatusClass(statusEn: string): string {
+  switch (statusEn) {
+    case 'Active':
+      return styles.statusActive;
+    case 'R&D':
+      return styles.statusRd;
+    case 'Experiment':
+      return styles.statusExperiment;
+    default:
+      return styles.statusOngoing;
+  }
+}
+
+function isValidCategory(value: string | null): value is CategoryId {
+  return (
+    value === 'all' ||
+    value === 'ai-data' ||
+    value === 'infra' ||
+    value === 'web-oss'
+  );
+}
 
 export default function ProjectsPage(): ReactNode {
   const {
@@ -17,30 +67,47 @@ export default function ProjectsPage(): ReactNode {
   } = useDocusaurusContext();
   const locale: SiteLocale = currentLocale === 'pt-BR' ? 'pt-BR' : 'en';
 
-  const [query, setQuery] = useState('');
-  const [selectedStacks, setSelectedStacks] = useState<string[]>([]);
+  const location = useLocation();
+  const history = useHistory();
 
-  const toggleStack = (tech: string) => {
-    setSelectedStacks(prev =>
-      prev.includes(tech) ? prev.filter(item => item !== tech) : [...prev, tech],
-    );
+  const searchParams = useMemo(
+    () => new URLSearchParams(location.search),
+    [location.search],
+  );
+  const query = searchParams.get('q') ?? '';
+  const rawCategory = searchParams.get('category');
+  const activeCategory: CategoryId = isValidCategory(rawCategory)
+    ? rawCategory
+    : 'all';
+
+  const updateParams = (nextQuery: string, nextCategory: CategoryId) => {
+    const params = new URLSearchParams();
+    if (nextQuery.trim().length > 0) {
+      params.set('q', nextQuery);
+    }
+    if (nextCategory !== 'all') {
+      params.set('category', nextCategory);
+    }
+    const search = params.toString();
+    history.replace({
+      pathname: location.pathname,
+      search: search ? `?${search}` : '',
+    });
   };
 
   const resetFilters = () => {
-    setQuery('');
-    setSelectedStacks([]);
+    updateParams('', 'all');
   };
 
   const filteredProjects = useMemo(() => {
     const normalizedQuery = query.trim().toLowerCase();
 
     return PROJECTS.filter(project => {
-      const matchesStack =
-        selectedStacks.length === 0 ||
-        selectedStacks.every(tech => project.stack.includes(tech));
-
-      if (!matchesStack) {
-        return false;
+      if (activeCategory !== 'all') {
+        const categories = PROJECT_CATEGORIES[project.id] ?? [];
+        if (!categories.includes(activeCategory)) {
+          return false;
+        }
       }
 
       if (!normalizedQuery) {
@@ -57,9 +124,9 @@ export default function ProjectsPage(): ReactNode {
 
       return searchableText.includes(normalizedQuery);
     });
-  }, [locale, query, selectedStacks]);
+  }, [activeCategory, locale, query]);
 
-  const hasActiveFilters = query.trim().length > 0 || selectedStacks.length > 0;
+  const hasActiveFilters = query.trim().length > 0 || activeCategory !== 'all';
 
   return (
     <Layout
@@ -95,10 +162,17 @@ export default function ProjectsPage(): ReactNode {
         >
           <div className={styles.searchRow}>
             <input
-              type="search"
+              type="text"
               className={styles.searchInput}
               value={query}
-              onChange={event => setQuery(event.target.value)}
+              onChange={event =>
+                updateParams(event.target.value, activeCategory)
+              }
+              onKeyDown={event => {
+                if (event.key === 'Escape' && hasActiveFilters) {
+                  resetFilters();
+                }
+              }}
               placeholder={translate({
                 id: 'projects.search.placeholder',
                 message: 'Search by project name, description, or stack...',
@@ -119,27 +193,34 @@ export default function ProjectsPage(): ReactNode {
             )}
           </div>
 
-          <div className={styles.filterChips}>
-            {ALL_STACKS.map(tech => {
-              const isActive = selectedStacks.includes(tech);
+          <div
+            className={styles.filterChips}
+            role="group"
+            aria-label={translate({
+              id: 'projects.category.ariaLabel',
+              message: 'Filter by category',
+            })}
+          >
+            {CATEGORIES.map(category => {
+              const isActive = activeCategory === category.id;
               return (
                 <button
-                  key={tech}
+                  key={category.id}
                   type="button"
-                  onClick={() => toggleStack(tech)}
+                  onClick={() => updateParams(query, category.id)}
                   className={`${styles.filterChip} ${
                     isActive ? styles.filterChipActive : ''
                   }`}
                   aria-pressed={isActive}
                 >
-                  {tech}
+                  {category.label}
                 </button>
               );
             })}
           </div>
         </section>
 
-        <p className={styles.resultsCount}>
+        <p className={styles.resultsCount} role="status" aria-live="polite">
           <Translate
             id="projects.results.count"
             values={{
@@ -157,7 +238,11 @@ export default function ProjectsPage(): ReactNode {
               <article key={project.id} className={styles.card}>
                 <div className={styles.cardHeader}>
                   <h2 className={styles.cardTitle}>{project.title}</h2>
-                  <span className={styles.statusBadge}>
+                  <span
+                    className={`${styles.statusBadge} ${getStatusClass(
+                      project.status.en,
+                    )}`}
+                  >
                     {project.status[locale]}
                   </span>
                 </div>
@@ -184,7 +269,9 @@ export default function ProjectsPage(): ReactNode {
                         target="_blank"
                         rel="noopener noreferrer"
                       >
-                        {link.label[locale]} ↗
+                        {link.label[locale]}{' '}
+                        <span aria-hidden="true">↗</span>
+                        <span className="sr-only"> (opens in new tab)</span>
                       </a>
                     ) : (
                       <Link
@@ -192,7 +279,8 @@ export default function ProjectsPage(): ReactNode {
                         to={link.href}
                         className={styles.projectLink}
                       >
-                        {link.label[locale]} →
+                        {link.label[locale]}{' '}
+                        <span aria-hidden="true">→</span>
                       </Link>
                     ),
                   )}
@@ -204,7 +292,7 @@ export default function ProjectsPage(): ReactNode {
           <div className={styles.emptyState}>
             <p className={styles.emptyStateText}>
               <Translate id="projects.empty.message">
-                No projects match your current search or stack filters.
+                No projects match your current search or category filter.
               </Translate>
             </p>
             <button
